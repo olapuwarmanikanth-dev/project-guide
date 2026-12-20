@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Guide – Manikanth Olapuwar</title>
+<meta name="description" content="Animated guide to 9 portfolio projects: how each works, its features, and how to get your own copy. English, Telugu and Hindi.">
+<meta name="author" content="Manikanth Olapuwar">
+<style>
+  :root {
+    --bg: #0f172a; --panel: #111c33; --card: #17233f; --text: #e8eefc; --muted: #9fb0d0;
+    --accent: #4f8cff; --accent2: #22c3a6; --warn: #ffb547; --line: #2a3a60; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: "Segoe UI", "Nirmala UI", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif; }
+  a { color: #8fb6ff; }
+  header { max-width: 1120px; margin: 0 auto; padding: 18px 16px 6px; display: flex; flex-wrap: wrap; gap: 12px;
+           align-items: center; justify-content: space-between; }
+  header h1 { font-size: 1.35rem; margin: 0; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+  .langs { display: flex; gap: 6px; }
+  .langs button, .chips button, .controls button, .linkbtn {
+    background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 14px; font: inherit; font-size: .92rem; cursor: pointer; text-decoration: none; }
+  .langs button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--warn); outline-offset: 2px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 8px 16px 30px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
+  .player { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+           background: radial-gradient(circle at 20% 10%, #1d2c52, #0d1529 70%); }
+  .scene { position: absolute; inset: 0; padding: 4% 5%; display: flex; flex-direction: column;
+           justify-content: center; align-items: center; animation: fadeIn .6s ease both; }
+  .tag { position: absolute; top: 14px; left: 18px; font-size: clamp(.7rem, 1.4vw, .9rem); color: var(--muted);
+         letter-spacing: .06em; text-transform: uppercase; }
+  .caption { min-height: 4.6em; padding: 12px 18px; font-size: clamp(.95rem, 1.9vw, 1.15rem); line-height: 1.5;
+             border-top: 1px solid var(--line); background: #0c152b; }
+  .controls { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .progress { flex: 1; display: flex; gap: 4px; min-width: 160px; }
+  .progress span { flex: 1; height: 6px; border-radius: 3px; background: #2a3a60; overflow: hidden; }
+  .progress span i { display: block; height: 100%; width: 0; background: var(--accent2); }
+  .progress span.done i { width: 100%; }
+  .count { color: var(--muted); font-size: .85rem; min-width: 4.5em; text-align: right; }
+  .note { color: var(--muted); font-size: .85rem; margin: 10px 2px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+  .linkbtn.primary { background: var(--accent2); border-color: var(--accent2); color: #062a24; font-weight: 600; }
+
+  /* title */
+  .bigicon { font-size: clamp(2.6rem, 8vw, 5.2rem); width: 1.8em; height: 1.8em; border-radius: 50%;
+             display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent2));
+             animation: pop .7s cubic-bezier(.2,1.4,.4,1) both; box-shadow: 0 0 0 0 rgba(79,140,255,.5);
+             animation: pop .7s cubic-bezier(.2,1.4,.4,1) both, pulse 2.4s 1s infinite; }
+  .ptitle { font-size: clamp(1.3rem, 3.6vw, 2.4rem); font-weight: 700; margin: 4% 0 1%; text-align: center;
+            animation: rise .7s .3s both; }
+  .pstack { color: var(--muted); font-size: clamp(.8rem, 1.7vw, 1.05rem); text-align: center; animation: rise .7s .6s both; }
+
+  /* flow */
+  .flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.2vw; width: 100%; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.4vw 1.6vw;
+          font-size: clamp(.72rem, 1.6vw, 1.05rem); max-width: 17%; min-width: 120px; text-align: center;
+          opacity: 0; animation: pop .5s cubic-bezier(.2,1.3,.4,1) both; position: relative; }
+  .step b { display: block; color: var(--accent2); font-size: 1.3em; margin-bottom: .2em; }
+  .step.lit { border-color: var(--accent2); box-shadow: 0 0 18px rgba(34,195,166,.35); }
+  .arrow { color: var(--accent); font-size: clamp(1rem, 2.4vw, 1.6rem); opacity: 0; animation: fadeIn .3s both; }
+
+  /* features */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4vw; width: 100%; }
+  .feat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.6vw;
+          font-size: clamp(.72rem, 1.6vw, 1.02rem); display: flex; gap: .6em; align-items: flex-start;
+          opacity: 0; animation: pop .5s cubic-bezier(.2,1.3,.4,1) both; }
+  .feat::before { content: "✓"; color: #062a24; background: var(--accent2); border-radius: 50%; width: 1.4em; height: 1.4em;
+                  display: grid; place-items: center; flex: none; font-weight: 700; }
+
+  /* browser */
+  .browser { width: 86%; background: #f3f6fc; color: #1b2540; border-radius: 12px; overflow: hidden;
+             box-shadow: 0 20px 50px rgba(0,0,0,.45); animation: rise .6s both; position: relative; }
+  .bar { background: #dfe6f3; padding: 1vw 1.2vw; display: flex; gap: .6vw; align-items: center; }
+  .bar i { width: .9vw; height: .9vw; min-width: 8px; min-height: 8px; border-radius: 50%; background: #f05f57; }
+  .bar i:nth-child(2) { background: #f5c04f; } .bar i:nth-child(3) { background: #3fc45b; }
+  .url { flex: 1; background: #fff; border-radius: 999px; padding: .4vw 1vw; font-family: Consolas, monospace;
+         font-size: clamp(.62rem, 1.4vw, .95rem); white-space: nowrap; overflow: hidden; }
+  .page { padding: 2.2vw; min-height: 17vw; display: flex; flex-direction: column; gap: 1vw; }
+  .sk { height: 1.1vw; min-height: 9px; border-radius: 6px; background: #d5ddec; opacity: 0; animation: fadeIn .4s both; }
+  .pbtn { align-self: flex-start; background: #1f6feb; color: #fff; border-radius: 8px; padding: .8vw 1.4vw;
+          font-size: clamp(.68rem, 1.5vw, 1rem); opacity: 0; animation: pop .5s both; position: relative; }
+  .pbtn.alt { background: #fff; color: #1b2540; border: 1px solid #9fb0d0; }
+  .cursor { position: absolute; width: 22px; height: 22px; left: 90%; top: 90%; animation: none; }
+  .cursor::before { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 0 80%, 25% 60%, 45% 100%, 60% 92%, 40% 55%, 75% 55%);
+                    background: #111; }
+  .ripple { position: absolute; border-radius: 50%; border: 3px solid var(--accent2); width: 10px; height: 10px; opacity: 0; }
+
+  /* terminal */
+  .term { width: 88%; background: #070b16; border: 1px solid #22304f; border-radius: 12px; padding: 2vw;
+          font-family: Consolas, "Cascadia Mono", monospace; font-size: clamp(.62rem, 1.45vw, .98rem);
+          color: #cfe3ff; box-shadow: 0 20px 50px rgba(0,0,0,.45); animation: rise .5s both; min-height: 55%; }
+  .term div { white-space: pre-wrap; word-break: break-all; min-height: 1.4em; }
+  .term .cmt { color: #6f86b3; }
+  .term .caret::after { content: "▋"; animation: blink 1s steps(1) infinite; color: var(--accent2); }
+
+  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+  @keyframes pop { from { opacity: 0; transform: scale(.6) } to { opacity: 1; transform: none } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(79,140,255,.5) } 70% { box-shadow: 0 0 0 26px rgba(79,140,255,0) } 100% { box-shadow: 0 0 0 0 rgba(79,140,255,0) } }
+  @keyframes blink { 50% { opacity: 0 } }
+  @keyframes ripple { from { opacity: 1; transform: scale(1) } to { opacity: 0; transform: scale(6) } }
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .step { max-width: 40%; }
+    .stage { aspect-ratio: 4 / 5; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; } }
+  footer { max-width: 1120px; margin: 0 auto; padding: 0 16px 30px; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="h-title">Project Guide</h1>
+    <p id="h-sub"></p>
+  </div>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="te" lang="te">తెలుగు</button>
+    <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
+  </div>
+</header>
+<main>
+  <div class="chips" id="chips" role="group" aria-label="Projects"></div>
+  <section class="player" aria-label="Animated guide">
+    <div class="stage" id="stage"></div>
+    <div class="caption" id="caption" aria-live="polite"></div>
+    <div class="controls">
+      <button type="button" id="prev" aria-label="Previous scene">⏮</button>
+      <button type="button" id="play" aria-label="Pause">⏸</button>
+      <button type="button" id="next" aria-label="Next scene">⏭</button>
+      <button type="button" id="voice" aria-pressed="false"></button>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+      <span class="count" id="count"></span>
+    </div>
+  </section>
+  <p class="note" id="voice-note"></p>
+  <div class="links" id="links"></div>
+</main>
+<footer id="foot"></footer>
+
+<script>
+"use strict";
+const GH = "https://github.com/olapuwarmanikanth-dev/";
+const L = (en, te, hi) => ({ en, te, hi });
+
+const UI = {
+  title: L("Project Guide", "ప్రాజెక్ట్ గైడ్", "प्रोजेक्ट गाइड"),
+  sub: L("9 portfolio projects by Manikanth Olapuwar: how each works, what it can do, and how to get your own copy.",
+         "Manikanth Olapuwar 9 portfolio projects: ప్రతిది ఎలా పనిచేస్తుంది, ఏమి చేయగలదు, మీ సొంత copy ఎలా తీసుకోవాలి.",
+         "Manikanth Olapuwar के 9 portfolio projects: हर एक कैसे काम करता है, क्या कर सकता है, और अपनी copy कैसे लें।"),
+  play: L("Play", "Play", "Play"), pause: L("Pause", "Pause", "Pause"),
+  voiceOn: L("🔊 Narration on", "🔊 Voice on", "🔊 आवाज़ चालू"), voiceOff: L("🔈 Narration off", "🔈 Voice off", "🔈 आवाज़ बंद"),
+  noVoice: L("No English voice is installed on this device; read the captions.",
+             "ఈ device లో తెలుగు voice install కాలేదు; captions చదవండి. (Android Chrome లో సాధారణంగా ఉంటుంది.)",
+             "इस device पर हिन्दी voice install नहीं है; captions पढ़ें।"),
+  voiceHint: L("Tip: turn on narration to hear each scene. Space = play/pause, ← → = scenes.",
+               "సూచన: ప్రతి scene వినడానికి Voice on చేయండి. Space = play/pause, ← → = scenes.",
+               "सुझाव: हर scene सुनने के लिए आवाज़ चालू करें। Space = play/pause, ← → = scenes।"),
+  github: L("Open on GitHub", "GitHub లో ఓపెన్ చేయండి", "GitHub पर खोलें"),
+  live: L("Open live demo", "Live demo ఓపెన్ చేయండి", "Live demo खोलें"),
+  scene: L("Scene", "Scene", "Scene"),
+  tags: { title: L("What it is", "ఇది ఏమిటి", "यह क्या है"), flow: L("How it works", "ఎలా పనిచేస్తుంది", "कैसे काम करता है"),
+          features: L("Features", "Features", "Features"), browser: L("Try it", "Try చేయండి", "आज़माएँ"),
+          terminal: L("Get your own copy", "మీ సొంత copy", "अपनी copy लें") },
+  foot: L("Created and maintained by Manikanth Olapuwar, built with AI-assisted development (Claude Code). All project data is synthetic. Free-plan demos can take up to a minute to wake up.",
+          "Manikanth Olapuwar తయారు చేసి maintain చేస్తున్నారు; AI-assisted development (Claude Code) తో build చేశారు. Projects లోని data అంతా synthetic. Free-plan demos మేల్కొనడానికి ఒక నిమిషం పట్టవచ్చు.",
+          "Manikanth Olapuwar ने बनाया और maintain करते हैं; AI-assisted development (Claude Code) से build किया। Projects का सारा data synthetic है। Free-plan demos को जागने में एक मिनट लग सकता है।"),
+};
+
+const TRY = {
+  guest: L("Try it: open the live demo and press “Explore as a guest (read-only)”. The first load can take up to a minute.",
+           "Try చేయండి: live demo ఓపెన్ చేసి “Explore as a guest (read-only)” నొక్కండి. మొదటిసారి load అవ్వడానికి ఒక నిమిషం పట్టవచ్చు.",
+           "आज़माएँ: live demo खोलें और “Explore as a guest (read-only)” दबाएँ। पहली बार load होने में एक मिनट लग सकता है।"),
+  open: L("Try it: open the live demo. No sign-in is needed and all data is synthetic. The first load can take up to a minute.",
+          "Try చేయండి: live demo ఓపెన్ చేయండి. Sign-in అవసరం లేదు, data అంతా synthetic. మొదటిసారి load అవ్వడానికి ఒక నిమిషం పట్టవచ్చు.",
+          "आज़माएँ: live demo खोलें। Sign-in की ज़रूरत नहीं, सारा data synthetic है। पहली बार load होने में एक मिनट लग सकता है।"),
+  private: L("The live demo needs a private demo password. See the screenshots in the README, or run your own copy and choose your own password.",
+             "ఈ live demo కి private password కావాలి. README లోని screenshots చూడండి, లేదా మీ సొంత copy run చేసి మీ password పెట్టుకోండి.",
+             "इस live demo के लिए private password चाहिए। README के screenshots देखें, या अपनी copy चलाकर अपना password रखें।"),
+  none: L("There is no hosted demo for this project. Open the GitHub page: the README has screenshots and step-by-step commands.",
+          "ఈ project కి hosted demo లేదు. GitHub page ఓపెన్ చేయండి: README లో screenshots, step-by-step commands ఉన్నాయి.",
+          "इस project का hosted demo नहीं है। GitHub page खोलें: README में screenshots और step-by-step commands हैं।"),
+};
+const COPY = (url) => L(
+  `Your own copy: clone the repository, fill in the .env file, start everything with Docker, then open ${url}.`,
+  `మీ సొంత copy: repository ని clone చేసి, .env file నింపి, Docker తో అన్నీ start చేసి, ${url} ఓపెన్ చేయండి.`,
+  `अपनी copy: repository clone करें, .env file भरें, Docker से सब चलाएँ, फिर ${url} खोलें।`);
+const clone = (repo) => [`git clone ${GH}${repo}`, `cd ${repo}`];
+
+const P = [
+ { id: "start", icon: "🧭", name: L("Start here: how to use these projects", "ఇక్కడ మొదలుపెట్టండి: ఈ projects ఎలా వాడాలి", "यहाँ से शुरू करें: इन projects का इस्तेमाल कैसे करें"),
+   stack: "GitHub · Live demos · Docker · Privacy-First Customizer", repo: "", live: "",
+   scenes: [
+    { type: "title", cap: L("This guide shows how each of the 9 projects works, what it can do, and how to get your own copy, in English, Telugu and Hindi.",
+                            "ఈ గైడ్ 9 projects లో ప్రతిది ఎలా పనిచేస్తుంది, ఏమి చేయగలదు, మీ సొంత copy ఎలా తీసుకోవాలో English, తెలుగు, హిందీ లో చూపిస్తుంది.",
+                            "यह गाइड दिखाती है कि 9 projects में से हर एक कैसे काम करता है, क्या कर सकता है, और अपनी copy कैसे लें — English, तेलुगु और हिन्दी में।") },
+    { type: "browser", url: "github.com/olapuwarmanikanth-dev", buttons: ["README", "Live demo"],
+      cap: L("Open the GitHub link. Every project page has a README with an explanation, screenshots, test results and a Live demo link.",
+             "GitHub link ఓపెన్ చేయండి. ప్రతి project page లో README ఉంటుంది: వివరణ, screenshots, test results, Live demo link.",
+             "GitHub link खोलें। हर project page पर README है: विवरण, screenshots, test results और Live demo link।") },
+    { type: "browser", url: "ragkb-web.onrender.com/login", buttons: ["Explore as a guest (read-only)"],
+      cap: L("Click Live demo. On the LiDAR QA, RAG and Workflow projects, press “Explore as a guest (read-only)” to look around without a password.",
+             "Live demo నొక్కండి. LiDAR QA, RAG, Workflow projects లో password లేకుండా చూడడానికి “Explore as a guest (read-only)” నొక్కండి.",
+             "Live demo दबाएँ। LiDAR QA, RAG और Workflow projects में बिना password देखने के लिए “Explore as a guest (read-only)” दबाएँ।") },
+    { type: "flow", steps: [L("Code → Download ZIP, or git clone", "Code → Download ZIP, లేదా git clone", "Code → Download ZIP, या git clone"),
+                           L("Copy .env.example to .env", ".env.example ని .env గా copy", ".env.example को .env में copy"),
+                           L("docker compose up --build", "docker compose up --build", "docker compose up --build"),
+                           L("Open localhost in the browser", "Browser లో localhost ఓపెన్", "Browser में localhost खोलें")],
+      cap: L("To get your own copy: download the code, set your own passwords in .env, start it with Docker, and open it in your browser. All projects are MIT licensed.",
+             "మీ సొంత copy కోసం: code download చేసి, .env లో మీ passwords పెట్టి, Docker తో start చేసి, browser లో ఓపెన్ చేయండి. అన్ని projects MIT license.",
+             "अपनी copy के लिए: code download करें, .env में अपने passwords डालें, Docker से चलाएँ और browser में खोलें। सभी projects MIT license में हैं।") },
+    { type: "features", items: [L("Your product name", "మీ product పేరు", "आपके product का नाम"), L("Your company", "మీ company", "आपकी company"),
+                               L("Your brand colours", "మీ brand colours", "आपके brand colours"), L("Your role names", "మీ role పేర్లు", "आपके role के नाम"),
+                               L("Your workflow names", "మీ workflow పేర్లు", "आपके workflow के नाम"), L("Your extra fields", "మీ extra fields", "आपके extra fields")],
+      cap: L("Need it changed to your requirements? The Privacy-First Customizer builds a customized copy on your own computer, with no AI service and no internet.",
+             "మీ requirements కి తగ్గట్టు మార్చాలా? Privacy-First Customizer మీ computer లోనే, AI service, internet లేకుండా customized copy తయారు చేస్తుంది.",
+             "अपनी ज़रूरत के हिसाब से बदलना है? Privacy-First Customizer आपके computer पर ही, बिना AI service और internet के, customized copy बनाता है।") },
+   ] },
+
+ { id: "lidar", icon: "🛰️", name: L("LiDAR Annotation QA Platform", "LiDAR Annotation QA Platform", "LiDAR Annotation QA Platform"),
+   stack: "Python · FastAPI · PostgreSQL · React · TypeScript · three.js", repo: "lidar-annotation-qa-platform", live: "https://lidar-qa-web.onrender.com",
+   scenes: [
+    { type: "title", cap: L("It checks 3D LiDAR annotation labels automatically, so human reviewers only spend time on the doubtful ones.",
+                            "ఇది 3D LiDAR annotation labels ని automatic గా check చేస్తుంది; reviewers అనుమానం ఉన్న labels మీదే సమయం పెడతారు.",
+                            "यह 3D LiDAR annotation labels को अपने-आप जाँचता है, ताकि reviewers सिर्फ़ संदिग्ध labels पर समय लगाएँ।") },
+    { type: "flow", steps: [L("Import LiDAR scenes", "LiDAR scenes import", "LiDAR scenes import"), L("Run 13 QA rules", "13 QA rules run", "13 QA rules चलाएँ"),
+                           L("Findings + CSV/JSON report", "Findings + CSV/JSON report", "Findings + CSV/JSON report"),
+                           L("Reviewer decides", "Reviewer నిర్ణయం", "Reviewer फ़ैसला करता है"), L("Audit log", "Audit log", "Audit log")],
+      cap: L("Scenes are imported, then 13 rules check geometry, taxonomy, required attributes, overlaps, tracking and jumps between frames. A human reviewer makes the final decision.",
+             "Scenes import అయ్యాక 13 rules geometry, taxonomy, required attributes, overlaps, tracking, frames మధ్య jumps ని check చేస్తాయి. చివరి నిర్ణయం reviewer దే.",
+             "Scenes import होने के बाद 13 rules geometry, taxonomy, required attributes, overlaps, tracking और frames के बीच jumps जाँचते हैं। आख़िरी फ़ैसला reviewer का होता है।") },
+    { type: "features", items: [L("3D point-cloud viewer", "3D point-cloud viewer", "3D point-cloud viewer"), L("Versioned rule sets", "Versioned rule sets", "Versioned rule sets"),
+                               L("4 roles + audit log", "4 roles + audit log", "4 roles + audit log"), L("Optional AI hints, human confirms", "Optional AI సూచనలు, మనిషి confirm", "Optional AI सुझाव, इंसान confirm करता है"),
+                               L("Synthetic scenes from a seed", "Seed నుండి synthetic scenes", "Seed से synthetic scenes"), L("150+ tests, 5 browser tests", "150+ tests, 5 browser tests", "150+ tests, 5 browser tests")],
+      cap: L("Versioned rules give the same result every time. There is a 3D viewer, roles, an audit log and optional AI hints that only a human can confirm.",
+             "Versioned rules ప్రతిసారీ ఒకే ఫలితం ఇస్తాయి. 3D viewer, roles, audit log, మనిషి మాత్రమే confirm చేయగల optional AI సూచనలు ఉన్నాయి.",
+             "Versioned rules हर बार एक जैसा नतीजा देते हैं। 3D viewer, roles, audit log और optional AI सुझाव हैं जिन्हें सिर्फ़ इंसान confirm करता है।") },
+    { type: "browser", url: "lidar-qa-web.onrender.com", buttons: ["Explore as a guest (read-only)"], cap: TRY.guest },
+    { type: "terminal", lines: [...clone("lidar-annotation-qa-platform"), "cp .env.example .env   # set JWT_SECRET and DEMO_PASSWORD", "docker compose up --build", "# open http://localhost:8080"], cap: COPY("localhost:8080") },
+   ] },
+
+ { id: "customizer", icon: "🛠️", name: L("Privacy-First Project Customizer", "Privacy-First Project Customizer", "Privacy-First Project Customizer"),
+   stack: "Python · Git · works on the TaskFlow template", repo: "privacy-first-project-customizer", live: "",
+   scenes: [
+    { type: "title", cap: L("Tell it what you need, and it builds your own customized copy of an app, offline, on your own computer.",
+                            "మీకు ఏం కావాలో చెప్తే, మీ computer లోనే offline గా app కి మీ సొంత customized copy తయారు చేస్తుంది.",
+                            "आपको क्या चाहिए बताइए, यह आपके computer पर ही offline app की आपकी customized copy बनाता है।") },
+    { type: "flow", steps: [L("init: answer questions", "init: ప్రశ్నలకు జవాబులు", "init: सवालों के जवाब"), L("plan: check, write nothing", "plan: check, ఏమీ రాయదు", "plan: जाँच, कुछ नहीं लिखता"),
+                           L("apply: build the copy", "apply: copy తయారీ", "apply: copy बनाना"), L("verify: run its tests", "verify: tests run", "verify: tests चलाना")],
+      cap: L("init asks a few questions. plan checks every change without writing anything. apply builds the copy with one Git commit per change. verify runs the copy's own tests.",
+             "init కొన్ని ప్రశ్నలు అడుగుతుంది. plan ఏమీ రాయకుండా ప్రతి మార్పుని check చేస్తుంది. apply ప్రతి మార్పుకి ఒక Git commit తో copy తయారు చేస్తుంది. verify ఆ copy tests run చేస్తుంది.",
+             "init कुछ सवाल पूछता है। plan बिना कुछ लिखे हर बदलाव जाँचता है। apply हर बदलाव के एक Git commit के साथ copy बनाता है। verify उस copy के tests चलाता है।") },
+    { type: "features", items: [L("Name and company", "పేరు, company", "नाम और company"), L("Brand colours, contrast-checked", "Brand colours, contrast check", "Brand colours, contrast जाँच"),
+                               L("Role and column names", "Role, column పేర్లు", "Role और column के नाम"), L("Custom fields + migration + tests", "Custom fields + migration + tests", "Custom fields + migration + tests"),
+                               L("No internet, no AI service", "Internet లేదు, AI service లేదు", "न internet, न AI service"), L("Original never modified", "Original ఎప్పుడూ మారదు", "Original कभी नहीं बदलता")],
+      cap: L("Change the name, colours, role and column names, and add custom fields. Nothing leaves your machine and the original project is never modified.",
+             "పేరు, colours, role, column పేర్లు మార్చుకోండి, custom fields add చేయండి. ఏదీ మీ machine దాటి వెళ్ళదు; original project మారదు.",
+             "नाम, colours, role और column के नाम बदलें, custom fields जोड़ें। कुछ भी आपकी machine से बाहर नहीं जाता और original project नहीं बदलता।") },
+    { type: "browser", url: "github.com/olapuwarmanikanth-dev/privacy-first-project-customizer", buttons: ["README", "Actions: CI ✓"],
+      cap: L("Open the GitHub page. The README has an example requirements file, and the CI run shows a real customized copy passing every check.",
+             "GitHub page ఓపెన్ చేయండి. README లో example requirements file ఉంది; CI run ఒక నిజమైన customized copy అన్ని checks pass అయినట్టు చూపిస్తుంది.",
+             "GitHub page खोलें। README में example requirements file है, और CI run एक असली customized copy को हर check पास करते दिखाता है।") },
+    { type: "terminal", lines: [`git clone ${GH}privacy-first-project-customizer`, `git clone ${GH}ai-project-management-saas taskflow`, "cd privacy-first-project-customizer && pip install -e .",
+                                "python -m customizer init", "python -m customizer apply requirements.toml --source ../taskflow --out ../my-app", "python -m customizer verify ../my-app"],
+      cap: L("Get your copy: install the tool, answer the questions, apply and verify. The result is a normal Git project that belongs to you.",
+             "మీ copy: tool install చేసి, ప్రశ్నలకు జవాబులు ఇచ్చి, apply, verify చేయండి. వచ్చేది మీకే చెందిన సాధారణ Git project.",
+             "अपनी copy: tool install करें, सवालों के जवाब दें, apply और verify करें। नतीजा आपका अपना सामान्य Git project है।") },
+   ] },
+
+ { id: "rag", icon: "📚", name: L("Enterprise RAG Knowledge Platform", "Enterprise RAG Knowledge Platform", "Enterprise RAG Knowledge Platform"),
+   stack: "FastAPI · PostgreSQL + pgvector · React", repo: "enterprise-rag-knowledge-platform", live: "https://ragkb-web.onrender.com",
+   scenes: [
+    { type: "title", cap: L("Ask questions about your company's documents and get answers that cite the exact page they come from.",
+                            "మీ company documents గురించి ప్రశ్న అడిగితే, ఏ page నుండో ఖచ్చితంగా citation తో answer ఇస్తుంది.",
+                            "अपनी company के documents से सवाल पूछें और ठीक उस page के citation के साथ जवाब पाएँ।") },
+    { type: "flow", steps: [L("Upload PDF / DOCX", "PDF / DOCX upload", "PDF / DOCX upload"), L("Split and index (pgvector)", "ముక్కలు చేసి index", "टुकड़े करके index"),
+                           L("Search only what you may read", "అనుమతి ఉన్నవి మాత్రమే search", "सिर्फ़ अनुमति वाले documents में search"),
+                           L("Answer with citations", "Citations తో answer", "Citations के साथ जवाब"), L("…or “insufficient evidence”", "…లేదా “evidence సరిపోదు”", "…या “पर्याप्त evidence नहीं”")],
+      cap: L("Documents are split and indexed. A question searches only the documents you are allowed to read, and the answer cites its sources, or says there is not enough evidence.",
+             "Documents ముక్కలుగా index అవుతాయి. ప్రశ్న మీకు అనుమతి ఉన్న documents లోనే search అవుతుంది; answer sources చూపిస్తుంది, లేకపోతే evidence సరిపోదని చెప్తుంది.",
+             "Documents टुकड़ों में index होते हैं। सवाल सिर्फ़ उन documents में खोजा जाता है जिन्हें आप पढ़ सकते हैं; जवाब sources बताता है, वरना कहता है कि evidence पर्याप्त नहीं है।") },
+    { type: "features", items: [L("Citation for every claim", "ప్రతి విషయానికి citation", "हर बात का citation"), L("Access control inside search", "Search లోనే access control", "Search के अंदर access control"),
+                               L("Workspaces and roles", "Workspaces, roles", "Workspaces और roles"), L("Evaluation over 18 settings", "18 settings పై evaluation", "18 settings पर evaluation"),
+                               L("Works offline by default", "Default గా offline", "Default रूप से offline"), L("150+ tests", "150+ tests", "150+ tests")],
+      cap: L("It never guesses, keeps each team's documents apart, and measures its own answer quality with a repeatable evaluation.",
+             "ఇది guess చేయదు, ప్రతి team documents ని వేరుగా ఉంచుతుంది, మళ్ళీ చేయగలిగే evaluation తో answer quality కొలుస్తుంది.",
+             "यह अंदाज़ा नहीं लगाता, हर team के documents अलग रखता है, और दोहराए जा सकने वाले evaluation से जवाबों की quality मापता है।") },
+    { type: "browser", url: "ragkb-web.onrender.com", buttons: ["Explore as a guest (read-only)"], cap: TRY.guest },
+    { type: "terminal", lines: [...clone("enterprise-rag-knowledge-platform"), "cp .env.example .env   # set JWT_SECRET, DEMO_PASSWORD, POSTGRES_PASSWORD", "docker compose up --build", "# open http://localhost:8080"], cap: COPY("localhost:8080") },
+   ] },
+
+ { id: "workflow", icon: "🤖", name: L("Agentic Business Workflow Automation", "Agentic Business Workflow Automation", "Agentic Business Workflow Automation"),
+   stack: "FastAPI · PostgreSQL · React", repo: "agentic-business-workflow-automation", live: "https://wf-automation-web.onrender.com",
+   scenes: [
+    { type: "title", cap: L("AI steps that can act on business systems, but only within limits and with human approval.",
+                            "Business systems మీద పనిచేసే AI steps, కానీ పరిమితుల లోపల, మనిషి approval తో మాత్రమే.",
+                            "Business systems पर काम करने वाले AI steps, पर सिर्फ़ सीमाओं में और इंसानी approval के साथ।") },
+    { type: "flow", steps: [L("Signed webhook starts it", "Signed webhook start", "Signed webhook शुरू करता है"), L("Typed steps", "Typed steps", "Typed steps"),
+                           L("AI output must match a schema", "AI output schema కి సరిపోవాలి", "AI output schema से मेल खाए"),
+                           L("Human approves the exact data", "మనిషి exact data approve", "इंसान exact data approve करे"), L("Action runs exactly once", "Action ఒక్కసారే", "Action सिर्फ़ एक बार")],
+      cap: L("A signed webhook starts a workflow. AI output must match a schema, a person approves the exact data, and the action runs exactly once, even after retries.",
+             "Signed webhook workflow ని start చేస్తుంది. AI output schema కి సరిపోవాలి, మనిషి exact data approve చేస్తారు, retry అయినా action ఒక్కసారే జరుగుతుంది.",
+             "Signed webhook workflow शुरू करता है। AI output schema से मेल खाना चाहिए, इंसान exact data approve करता है, और retry पर भी action सिर्फ़ एक बार चलता है।") },
+    { type: "features", items: [L("Permission-scoped tools", "Permissions ఉన్న tools", "Permissions वाले tools"), L("Exact-payload approval", "Exact-payload approval", "Exact-payload approval"),
+                               L("Exactly-once actions", "Exactly-once actions", "Exactly-once actions"), L("Separate organisations", "వేర్వేరు organisations", "अलग-अलग organisations"),
+                               L("46-endpoint REST API", "46-endpoint REST API", "46-endpoint REST API"), L("200+ tests", "200+ tests", "200+ tests")],
+      cap: L("Built for safety: tools have permissions, every run is recorded, and each organisation's data stays separate.",
+             "Safety కోసం తయారైంది: tools కి permissions ఉంటాయి, ప్రతి run record అవుతుంది, ప్రతి organisation data వేరుగా ఉంటుంది.",
+             "Safety के लिए बना है: tools की permissions हैं, हर run record होता है, और हर organisation का data अलग रहता है।") },
+    { type: "browser", url: "wf-automation-web.onrender.com", buttons: ["Explore as a guest (read-only)"], cap: TRY.guest },
+    { type: "terminal", lines: [...clone("agentic-business-workflow-automation"), "export JWT_SECRET=<random> WEBHOOK_MASTER_SECRET=<random> DEMO_PASSWORD=<yours>", "docker compose up --build", "# open http://localhost:8080"],
+      cap: L("Your own copy: clone it, set three secrets as environment variables, start it with Docker, then open localhost:8080.",
+             "మీ సొంత copy: clone చేసి, మూడు secrets ని environment variables గా పెట్టి, Docker తో start చేసి localhost:8080 ఓపెన్ చేయండి.",
+             "अपनी copy: clone करें, तीन secrets environment variables में डालें, Docker से चलाएँ और localhost:8080 खोलें।") },
+   ] },
+
+ { id: "taskflow", icon: "✅", name: L("TaskFlow: Project Management SaaS", "TaskFlow: Project Management SaaS", "TaskFlow: Project Management SaaS"),
+   stack: "FastAPI · PostgreSQL · React", repo: "ai-project-management-saas", live: "https://taskflow-web-5bgn.onrender.com",
+   scenes: [
+    { type: "title", cap: L("Project management for teams, with every company's data kept completely separate.",
+                            "Teams కోసం project management; ప్రతి company data పూర్తిగా వేరుగా ఉంటుంది.",
+                            "Teams के लिए project management; हर company का data पूरी तरह अलग रहता है।") },
+    { type: "flow", steps: [L("Create an organisation", "Organisation create", "Organisation बनाएँ"), L("Invite people with roles", "Roles తో invite", "Roles के साथ invite"),
+                           L("Projects and tasks", "Projects, tasks", "Projects और tasks"), L("List · Kanban · Calendar", "List · Kanban · Calendar", "List · Kanban · Calendar"),
+                           L("Reports and audit log", "Reports, audit log", "Reports और audit log")],
+      cap: L("Create an organisation, invite people with roles, then plan the work as a list, a Kanban board or a calendar.",
+             "Organisation create చేసి, roles తో people ని invite చేసి, పనిని list, Kanban board లేదా calendar గా plan చేయండి.",
+             "Organisation बनाएँ, roles के साथ लोगों को invite करें, फिर काम को list, Kanban board या calendar में plan करें।") },
+    { type: "features", items: [L("Owner · admin · member · viewer", "Owner · admin · member · viewer", "Owner · admin · member · viewer"), L("Comments and attachments", "Comments, attachments", "Comments और attachments"),
+                               L("CSV import and export", "CSV import, export", "CSV import और export"), L("Reminders", "Reminders", "Reminders"),
+                               L("AI drafts, you confirm", "AI draft, మీరు confirm", "AI draft, आप confirm"), L("Tenant isolation tested", "Tenant isolation test", "Tenant isolation test")],
+      cap: L("The AI only drafts tasks, and nothing is saved until you confirm. Tests prove one company can never see another company's data.",
+             "AI tasks ని draft మాత్రమే చేస్తుంది; మీరు confirm చేసే వరకు ఏదీ save అవ్వదు. ఒక company data ఇంకో company కి కనిపించదని tests prove చేస్తాయి.",
+             "AI सिर्फ़ tasks का draft बनाता है; आपके confirm करने तक कुछ save नहीं होता। Tests साबित करते हैं कि एक company दूसरी company का data नहीं देख सकती।") },
+    { type: "browser", url: "taskflow-web-5bgn.onrender.com", buttons: ["Sign in"], cap: TRY.private },
+    { type: "terminal", lines: [...clone("ai-project-management-saas"), "export JWT_SECRET=$(openssl rand -hex 32) DEMO_PASSWORD=choose-a-password", "docker compose up --build", "# open http://localhost:8080"],
+      cap: L("Your own copy: clone it, choose a password, start it with Docker and open localhost:8080. To rename it or add fields for your company, use the Privacy-First Customizer.",
+             "మీ సొంత copy: clone చేసి, password పెట్టుకుని, Docker తో start చేసి localhost:8080 ఓపెన్ చేయండి. మీ company కోసం పేరు మార్చాలన్నా, fields add చేయాలన్నా Privacy-First Customizer వాడండి.",
+             "अपनी copy: clone करें, password चुनें, Docker से चलाएँ और localhost:8080 खोलें। अपनी company के लिए नाम बदलना या fields जोड़ना हो तो Privacy-First Customizer इस्तेमाल करें।") },
+   ] },
+
+ { id: "opsdash", icon: "📊", name: L("Operations Data Analytics Dashboard", "Operations Data Analytics Dashboard", "Operations Data Analytics Dashboard"),
+   stack: "Python · SQL · PostgreSQL · React", repo: "operations-data-analytics-dashboard", live: "https://opsdash-d6z6.onrender.com",
+   scenes: [
+    { type: "title", cap: L("It turns raw order data into checked, trustworthy business metrics.",
+                            "Raw order data ని check చేసి, నమ్మదగిన business metrics గా మారుస్తుంది.",
+                            "यह raw order data को जाँचकर भरोसेमंद business metrics में बदलता है।") },
+    { type: "flow", steps: [L("CSV files", "CSV files", "CSV files"), L("Validate: bad rows flagged", "Validate: తప్పు rows flag", "Validate: ग़लत rows flag"),
+                           L("Raw → clean → analytics", "Raw → clean → analytics", "Raw → clean → analytics"), L("Star schema", "Star schema", "Star schema"), L("Dashboard", "Dashboard", "Dashboard")],
+      cap: L("Each CSV file is validated, bad rows are traced back to their file and line, clean data becomes a star schema, and the dashboard reads it.",
+             "ప్రతి CSV validate అవుతుంది, తప్పు rows ఏ file, ఏ line లోవో trace అవుతాయి, clean data star schema అవుతుంది, dashboard దాన్ని చదువుతుంది.",
+             "हर CSV validate होती है, ग़लत rows की file और line तक पहचान होती है, clean data star schema बनता है, और dashboard उसे पढ़ता है।") },
+    { type: "features", items: [L("Metric dictionary", "Metric dictionary", "Metric dictionary"), L("Data-quality page", "Data-quality page", "Data-quality page"),
+                               L("Drill-down and CSV export", "Drill-down, CSV export", "Drill-down और CSV export"), L("Read-only database role", "Read-only database role", "Read-only database role"),
+                               L("One-command Docker demo", "ఒకే command Docker demo", "एक command Docker demo"), L("68 tests + 8 browser tests", "68 tests + 8 browser tests", "68 tests + 8 browser tests")],
+      cap: L("Every KPI is defined once in a metric dictionary, and the dashboard can only read the data, never change it.",
+             "ప్రతి KPI ఒక metric dictionary లో ఒక్కసారే define అవుతుంది; dashboard data ని చదవగలదు, మార్చలేదు.",
+             "हर KPI metric dictionary में एक बार define होता है; dashboard data पढ़ सकता है, बदल नहीं सकता।") },
+    { type: "browser", url: "opsdash-d6z6.onrender.com", buttons: ["Overview", "Data quality"], cap: TRY.open },
+    { type: "terminal", lines: [...clone("operations-data-analytics-dashboard"), "cp .env.example .env   # set POSTGRES_PASSWORD and OPSDASH_READER_PASSWORD", "docker compose up --build", "# open http://localhost:8000"], cap: COPY("localhost:8000") },
+   ] },
+
+ { id: "salesforce", icon: "☁️", name: L("Salesforce Sales CRM Automation", "Salesforce Sales CRM Automation", "Salesforce Sales CRM Automation"),
+   stack: "Apex · Flows · Lightning Web Components", repo: "salesforce-sales-crm-automation", live: "",
+   scenes: [
+    { type: "title", cap: L("From a new lead to an onboarded customer, automated inside Salesforce.",
+                            "కొత్త lead నుండి customer onboarding వరకు, Salesforce లోనే automate.",
+                            "नए lead से customer onboarding तक, Salesforce के अंदर automate।") },
+    { type: "flow", steps: [L("Lead captured", "Lead వచ్చింది", "Lead आया"), L("Routed to the right rep", "సరైన rep కి", "सही rep को"),
+                           L("Converted", "Convert", "Convert"), L("Flows: follow-up, stage change", "Flows: follow-up, stage change", "Flows: follow-up, stage change"),
+                           L("Won deal → onboarding", "Won deal → onboarding", "Won deal → onboarding")],
+      cap: L("Leads are routed automatically and converted, and record-triggered flows handle follow-ups, stage changes and onboarding of won deals.",
+             "Leads automatic గా సరైన rep కి వెళ్ళి convert అవుతాయి; follow-ups, stage changes, won deals onboarding ని flows చూసుకుంటాయి.",
+             "Leads अपने-आप सही rep तक जाकर convert होते हैं; follow-ups, stage changes और won deals की onboarding flows संभालते हैं।") },
+    { type: "features", items: [L("Permission sets", "Permission sets", "Permission sets"), L("KPI reports and dashboard", "KPI reports, dashboard", "KPI reports और dashboard"),
+                               L("LWC sales workspace", "LWC sales workspace", "LWC sales workspace"), L("48/48 Apex tests", "48/48 Apex tests", "48/48 Apex tests"),
+                               L("95% code coverage", "95% code coverage", "95% code coverage"), L("ESLint · Jest · PMD in CI", "ESLint · Jest · PMD CI", "ESLint · Jest · PMD CI")],
+      cap: L("Verified in a real Salesforce Developer org: 48 of 48 Apex tests pass with 95% code coverage.",
+             "నిజమైన Salesforce Developer org లో verify చేశాం: 48 కి 48 Apex tests pass, 95% code coverage.",
+             "असली Salesforce Developer org में verify किया: 48 में से 48 Apex tests pass, 95% code coverage।") },
+    { type: "browser", url: "github.com/olapuwarmanikanth-dev/salesforce-sales-crm-automation", buttons: ["README", "Screenshots"], cap: TRY.none },
+    { type: "terminal", lines: [...clone("salesforce-sales-crm-automation"), "npm ci && npm run verify          # checks without an org", "sf org login web --alias crm-dev   # free Developer Edition org", "scripts/deploy.sh crm-dev --with-sample-data"],
+      cap: L("Your own copy needs a free Salesforce Developer org: clone it, run the local checks, log in, and run the deploy script.",
+             "మీ సొంత copy కి ఉచిత Salesforce Developer org కావాలి: clone చేసి, local checks run చేసి, login అయ్యి, deploy script run చేయండి.",
+             "अपनी copy के लिए मुफ़्त Salesforce Developer org चाहिए: clone करें, local checks चलाएँ, login करें और deploy script चलाएँ।") },
+   ] },
+
+ { id: "codereview", icon: "🔍", name: L("AI Code Review and Testing Agent", "AI Code Review and Testing Agent", "AI Code Review and Testing Agent"),
+   stack: "Python · Docker · FastAPI · React", repo: "ai-code-review-testing-agent", live: "",
+   scenes: [
+    { type: "title", cap: L("It reviews code safely: real checks run first, AI suggestions come second.",
+                            "ఇది code ని సురక్షితంగా review చేస్తుంది: ముందు నిజమైన checks, తర్వాత AI సూచనలు.",
+                            "यह code को सुरक्षित तरीके से review करता है: पहले असली checks, फिर AI सुझाव।") },
+    { type: "flow", steps: [L("Repository, diff or patch", "Repository, diff లేదా patch", "Repository, diff या patch"), L("ruff · mypy · bandit", "ruff · mypy · bandit", "ruff · mypy · bandit"),
+                           L("Tests in a Docker sandbox, no network", "Docker sandbox లో tests, network లేదు", "Docker sandbox में tests, network नहीं"),
+                           L("AI suggestions, schema-checked", "AI సూచనలు, schema check", "AI सुझाव, schema जाँच"), L("Report vs. baseline", "Baseline తో report", "Baseline के साथ report")],
+      cap: L("Linters, type and security checks and the project's tests run in an isolated Docker sandbox, then AI suggestions are added. It never edits your code.",
+             "Linters, type, security checks, project tests isolated Docker sandbox లో run అవుతాయి; తర్వాత AI సూచనలు వస్తాయి. ఇది మీ code ని ఎప్పుడూ మార్చదు.",
+             "Linters, type, security checks और project के tests isolated Docker sandbox में चलते हैं; फिर AI सुझाव जुड़ते हैं। यह आपका code कभी नहीं बदलता।") },
+    { type: "features", items: [L("Network-isolated sandbox", "Network లేని sandbox", "Network-रहित sandbox"), L("Schema-validated AI", "Schema-validated AI", "Schema-validated AI"),
+                               L("Only new findings", "కొత్త findings మాత్రమే", "सिर्फ़ नई findings"), L("Never changes code", "Code ని మార్చదు", "Code नहीं बदलता"),
+                               L("CLI and web UI", "CLI, web UI", "CLI और web UI"), L("127 tests", "127 tests", "127 tests")],
+      cap: L("Reports show only new problems compared with a baseline, so a team can start using it on older code.",
+             "Baseline తో పోల్చి కొత్త problems మాత్రమే చూపిస్తుంది; కాబట్టి team పాత code మీద కూడా వాడొచ్చు.",
+             "Baseline से तुलना करके सिर्फ़ नई problems दिखाता है, इसलिए team पुराने code पर भी इसे इस्तेमाल कर सकती है।") },
+    { type: "browser", url: "github.com/olapuwarmanikanth-dev/ai-code-review-testing-agent", buttons: ["README", "Screenshots"], cap: TRY.none },
+    { type: "terminal", lines: [...clone("ai-code-review-testing-agent"), "API_TOKEN=$(openssl rand -hex 16) docker compose up --build", "# open http://localhost:8080"], cap: COPY("localhost:8080") },
+   ] },
+
+ { id: "finrisk", icon: "📈", name: L("Financial Research and Risk Assistant", "Financial Research and Risk Assistant", "Financial Research and Risk Assistant"),
+   stack: "Python · pandas · FastAPI · PostgreSQL · React", repo: "financial-research-risk-assistant", live: "https://finrisk-dn6p.onrender.com",
+   scenes: [
+    { type: "title", cap: L("An educational lab to test trading ideas on data, honestly, without any real trading.",
+                            "Real trading లేకుండా, trading ideas ని data మీద నిజాయితీగా test చేసే educational lab.",
+                            "बिना किसी real trading के, trading ideas को data पर ईमानदारी से परखने वाली educational lab।") },
+    { type: "flow", steps: [L("Market data (synthetic)", "Market data (synthetic)", "Market data (synthetic)"), L("Validate and audit", "Validate, audit", "Validate और audit"),
+                           L("Backtest with costs", "Costs తో backtest", "Costs के साथ backtest"), L("Robustness checks", "Robustness checks", "Robustness checks"),
+                           L("Report with sources", "Sources తో report", "Sources के साथ report")],
+      cap: L("Data is checked, a strategy is backtested with realistic costs, its robustness is tested, and the report quotes the stored numbers.",
+             "Data check అవుతుంది, costs తో strategy backtest అవుతుంది, robustness test అవుతుంది, report stored numbers నే చూపిస్తుంది.",
+             "Data जाँचा जाता है, realistic costs के साथ strategy backtest होती है, robustness परखी जाती है, और report stored numbers ही बताती है।") },
+    { type: "features", items: [L("No look-ahead (tested)", "No look-ahead (test)", "No look-ahead (test)"), L("Walk-forward and sensitivity", "Walk-forward, sensitivity", "Walk-forward और sensitivity"),
+                               L("Buy-and-hold benchmark", "Buy-and-hold benchmark", "Buy-and-hold benchmark"), L("Assistant cites its tables", "Assistant tables cite", "Assistant tables cite करता है"),
+                               L("No trading, no advice", "Trading లేదు, advice లేదు", "न trading, न advice"), L("75+ tests", "75+ tests", "75+ tests")],
+      cap: L("Tests prove that no future data leaks into decisions. It cannot trade, and it refuses to give investment advice.",
+             "భవిష్యత్ data decisions లోకి రాదని tests prove చేస్తాయి. ఇది trade చేయలేదు, investment advice ఇవ్వదు.",
+             "Tests साबित करते हैं कि भविष्य का data फ़ैसलों में नहीं आता। यह trade नहीं कर सकता और investment advice नहीं देता।") },
+    { type: "browser", url: "finrisk-dn6p.onrender.com", buttons: ["Runs", "Run detail"], cap: TRY.open },
+    { type: "terminal", lines: [...clone("financial-research-risk-assistant"), "cp .env.example .env   # set POSTGRES_PASSWORD", "docker compose up --build", "# open http://localhost:8000"], cap: COPY("localhost:8000") },
+   ] },
+];
+
+// ---------------------------------------------------------------------------------------------
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+let lang = ["en", "te", "hi"].includes(params.get("lang")) ? params.get("lang") : "en";
+let proj = Math.max(0, P.findIndex((p) => p.id === params.get("p")));
+let scene = 0, playing = true, voice = false, timer = null, startedAt = 0, duration = 0, raf = 0;
+const tr = (o) => (o && typeof o === "object" ? o[lang] ?? o.en : o);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+function voices() { return window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+function voiceFor(l) {
+  const code = { en: "en", te: "te", hi: "hi" }[l];
+  const vs = voices().filter((v) => v.lang && v.lang.toLowerCase().startsWith(code));
+  return vs.find((v) => /IN/i.test(v.lang)) || vs[0] || null;
+}
+
+function renderChrome() {
+  document.documentElement.lang = lang;
+  $("h-title").textContent = tr(UI.title);
+  $("h-sub").textContent = tr(UI.sub);
+  $("foot").textContent = tr(UI.foot);
+  document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  $("chips").innerHTML = P.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${i === proj}">${p.icon} ${esc(tr(p.name))}</button>`).join("");
+  const p = P[proj];
+  const links = [];
+  if (p.repo) links.push(`<a class="linkbtn" href="${GH}${p.repo}" target="_blank" rel="noopener">${esc(tr(UI.github))}</a>`);
+  else links.push(`<a class="linkbtn" href="${GH.slice(0, -1)}" target="_blank" rel="noopener">${esc(tr(UI.github))}</a>`);
+  if (p.live) links.push(`<a class="linkbtn primary" href="${p.live}" target="_blank" rel="noopener">${esc(tr(UI.live))}</a>`);
+  $("links").innerHTML = links.join("");
+  $("voice").textContent = tr(voice ? UI.voiceOn : UI.voiceOff);
+  $("voice").setAttribute("aria-pressed", String(voice));
+  $("voice-note").textContent = voice && window.speechSynthesis && !voiceFor(lang) ? tr(UI.noVoice) : tr(UI.voiceHint);
+  $("progress").innerHTML = p.scenes.map((_, i) => `<span class="${i < scene ? "done" : ""}"><i></i></span>`).join("");
+}
+
+function visual(s, p) {
+  const tag = `<div class="tag">${esc(tr(UI.tags[s.type]))}</div>`;
+  if (s.type === "title")
+    return tag + `<div class="bigicon" aria-hidden="true">${p.icon}</div><div class="ptitle">${esc(tr(p.name))}</div><div class="pstack">${esc(p.stack)}</div>`;
+  if (s.type === "flow")
+    return tag + `<div class="flow">` + s.steps.map((st, i) =>
+      (i ? `<span class="arrow" style="animation-delay:${i * 0.9 - 0.3}s" aria-hidden="true">➜</span>` : "") +
+      `<div class="step" style="animation-delay:${i * 0.9}s"><b>${i + 1}</b>${esc(tr(st))}</div>`).join("") + `</div>`;
+  if (s.type === "features")
+    return tag + `<div class="grid">` + s.items.map((it, i) => `<div class="feat" style="animation-delay:${0.3 + i * 0.45}s">${esc(tr(it))}</div>`).join("") + `</div>`;
+  if (s.type === "browser")
+    return tag + `<div class="browser" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><div class="url" data-type="https://${esc(s.url)}"></div></div>
+      <div class="page">${[70, 52, 84, 40].map((w, i) => `<div class="sk" style="width:${w}%;animation-delay:${1.4 + i * 0.2}s"></div>`).join("")}
+      ${s.buttons.map((b, i) => `<div class="pbtn ${i ? "alt" : ""}" style="animation-delay:${2.3 + i * 0.3}s">${esc(b)}</div>`).join("")}
+      </div><div class="cursor"></div></div>`;
+  if (s.type === "terminal")
+    return tag + `<div class="term" aria-label="Commands">${s.lines.map((l) => `<div data-line="${esc(l)}"></div>`).join("")}</div>`;
+  return tag;
+}
+
+function animate(stage, s) {
+  if (s.type === "browser") {
+    const url = stage.querySelector(".url"), text = url.dataset.type; let i = 0;
+    const t = setInterval(() => { url.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(t); }, 1100 / text.length);
+    const btn = stage.querySelector(".pbtn"), cur = stage.querySelector(".cursor"), box = stage.querySelector(".browser");
+    setTimeout(() => {
+      if (!btn || !cur) return;
+      const b = btn.getBoundingClientRect(), r = box.getBoundingClientRect();
+      cur.style.transition = "left 1.1s ease, top 1.1s ease";
+      cur.style.left = `${b.left - r.left + b.width * 0.6}px`; cur.style.top = `${b.top - r.top + b.height * 0.55}px`;
+      setTimeout(() => {
+        const rp = document.createElement("div"); rp.className = "ripple";
+        rp.style.left = `${b.left - r.left + b.width * 0.6 - 5}px`; rp.style.top = `${b.top - r.top + b.height * 0.55 - 5}px`;
+        rp.style.animation = "ripple .8s ease-out both"; box.appendChild(rp);
+        btn.style.outline = "3px solid #22c3a6";
+      }, 1200);
+    }, 2900);
+  }
+  if (s.type === "flow") {
+    const steps = stage.querySelectorAll(".step"); let k = 0;
+    const t = setInterval(() => { steps.forEach((e, j) => e.classList.toggle("lit", j === k)); k = (k + 1) % steps.length; if (!stage.isConnected) clearInterval(t); }, 900);
+  }
+  if (s.type === "terminal") {
+    const rows = [...stage.querySelectorAll(".term div")]; let r = 0, c = 0;
+    const tick = () => {
+      if (!stage.isConnected || r >= rows.length) { if (rows[r - 1]) rows[r - 1].classList.add("caret"); return; }
+      const line = rows[r].dataset.line, isCmt = line.startsWith("#");
+      rows[r].classList.toggle("cmt", isCmt); rows.forEach((e) => e.classList.remove("caret")); rows[r].classList.add("caret");
+      rows[r].textContent = (isCmt ? "" : "$ ") + line.slice(0, ++c);
+      if (c >= line.length) { r++; c = 0; setTimeout(tick, 380); } else setTimeout(tick, Math.max(14, 900 / line.length));
+    };
+    setTimeout(tick, 500);
+  }
+}
+
+function speak(text) {
+  if (!voice || !window.speechSynthesis) return false;
+  speechSynthesis.cancel();
+  const v = voiceFor(lang); if (!v) return false;
+  const u = new SpeechSynthesisUtterance(text.replace(/[“”]/g, '"')); u.voice = v; u.lang = v.lang; u.rate = lang === "en" ? 1 : 0.95;
+  u.onend = () => { if (playing && voice) { clearTimeout(timer); timer = setTimeout(next, 900); } };
+  speechSynthesis.speak(u); return true;
+}
+
+function show(i) {
+  const p = P[proj]; scene = (i + p.scenes.length) % p.scenes.length;
+  const s = p.scenes[scene], cap = tr(s.cap);
+  const stage = $("stage"); stage.innerHTML = `<div class="scene">${visual(s, p)}</div>`;
+  animate(stage.firstElementChild, s);
+  $("caption").textContent = cap;
+  $("count").textContent = `${tr(UI.scene)} ${scene + 1}/${p.scenes.length}`;
+  renderChrome();
+  clearTimeout(timer); cancelAnimationFrame(raf);
+  const base = { title: 6500, flow: 9000, features: 8500, browser: 8500, terminal: 9500 }[s.type];
+  duration = Math.max(base, cap.length * 75);
+  const spoken = playing && speak(cap);
+  startedAt = performance.now();
+  if (playing) timer = setTimeout(next, spoken ? duration + 20000 : duration);
+  const bar = $("progress").children[scene]?.firstElementChild;
+  const step = () => { if (!bar) return; bar.style.width = `${Math.min(100, ((performance.now() - startedAt) / duration) * 100)}%`; if (playing) raf = requestAnimationFrame(step); };
+  if (bar) { bar.style.width = "0"; raf = requestAnimationFrame(step); }
+  history.replaceState(null, "", `?p=${p.id}&lang=${lang}`);
+}
+function next() {
+  const p = P[proj];
+  if (scene + 1 < p.scenes.length) show(scene + 1);
+  else { proj = (proj + 1) % P.length; show(0); }
+}
+function setPlaying(on) {
+  playing = on; $("play").textContent = on ? "⏸" : "▶"; $("play").setAttribute("aria-label", tr(on ? UI.pause : UI.play));
+  if (!on) { clearTimeout(timer); cancelAnimationFrame(raf); if (window.speechSynthesis) speechSynthesis.cancel(); } else show(scene);
+}
+
+document.querySelector(".langs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { lang = b.dataset.lang; show(scene); } });
+$("chips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { proj = Number(b.dataset.i); show(0); } });
+$("prev").onclick = () => show(scene - 1);
+$("next").onclick = () => next();
+$("play").onclick = () => setPlaying(!playing);
+$("voice").onclick = () => { voice = !voice; if (!voice && window.speechSynthesis) speechSynthesis.cancel(); show(scene); };
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("button, a")) return;
+  if (e.key === " ") { e.preventDefault(); setPlaying(!playing); }
+  if (e.key === "ArrowRight") next();
+  if (e.key === "ArrowLeft") show(scene - 1);
+});
+if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => renderChrome();
+show(0);
+</script>
+</body>
+</html>
