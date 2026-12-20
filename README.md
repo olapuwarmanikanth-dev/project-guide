@@ -1,14 +1,14 @@
 # Project Guide
 
-An animated, video-style guide to the 9 portfolio projects of Manikanth Olapuwar: how each one works, its features, how to try the live demo, and how to get your own copy (and customize it).
+One animated video about the 9 portfolio projects of Manikanth Olapuwar: how each one works, its features, how to try the live demo, and how to get your own copy (and customize it).
 
 **Open it:** https://olapuwarmanikanth-dev.github.io/project-guide/
 
-- Languages: English, తెలుగు (Telugu), हिन्दी (Hindi). Switch at any time; captions change instantly.
-- Plays like a video: 10 short episodes, 5 animated scenes each, with play/pause, scene skip and a progress bar.
+- **One video, 5 languages:** English, తెలుగు (Telugu), हिन्दी (Hindi), தமிழ் (Tamil), ಕನ್ನಡ (Kannada). Choose the language from the 🌐 menu in the player, at any time, even while it plays; the captions and labels change instantly.
+- Plays like a video: one timeline of 10 chapters (5 animated scenes each), with play/pause, a chapter menu, a seekable progress bar with chapter marks, and full screen.
 - Optional narration uses the voices built into your browser (Web Speech API). Nothing is downloaded or sent anywhere; if a voice for a language is not installed, the captions are still shown.
 - One static HTML file, no build, no tracking, no external requests.
 
-Deep links: `?p=<project>&lang=<en|te|hi>`, for example `?p=lidar&lang=te`.
+Deep links: `?ch=<chapter>&lang=<en|te|hi|ta|kn>`, for example `?ch=lidar&lang=ta`.
 
 Created and maintained by Manikanth Olapuwar, built with AI-assisted development (Claude Code). MIT License.
