@@ -29,19 +29,36 @@ export const COLOURS = {
   violet: "#6d28d9", orange: "#c2410c", teal: "#0f766e", pink: "#be185d", brown: "#7c4a1e", gold: "#8a6100",
   yellow: "#8a6100", grey: "#374151", gray: "#374151", black: "#1f2937", indigo: "#4338ca", cyan: "#0e7490",
 };
+// Colour names in Telugu, Hindi, Tamil and Kannada (script and common romanized forms).
+export const COLOUR_ALIASES = {
+  green: ["ఆకుపచ్చ", "పచ్చ", "హరా", "हरा", "हरी", "பச்சை", "ಹಸಿರು", "pacha", "aakupacha", "hara", "hari", "pachai", "hasiru"],
+  blue: ["నీలం", "నీలి", "नीला", "नीली", "நீலம்", "நீல", "ನೀಲಿ", "neelam", "neela", "neeli", "nila"],
+  red: ["ఎరుపు", "ఎర్ర", "लाल", "சிவப்பு", "ಕೆಂಪು", "erupu", "erra", "laal", "lal", "sivappu", "kempu"],
+  purple: ["ఊదా", "बैंगनी", "ஊதா", "ನೇರಳೆ", "ooda", "baingani", "nerale"],
+  orange: ["నారింజ", "नारंगी", "ஆரஞ்சு", "ಕಿತ್ತಳೆ", "narinja", "narangi", "kittale"],
+  pink: ["గులాబీ", "गुलाबी", "இளஞ்சிவப்பு", "ಗುಲಾಬಿ", "gulabi"],
+  black: ["నలుపు", "నల్ల", "काला", "काली", "கருப்பு", "ಕಪ್ಪು", "nalupu", "nalla", "kala", "kaala", "karuppu", "kappu"],
+  brown: ["గోధుమ", "भूरा", "பழுப்பு", "ಕಂದು", "godhuma", "bhura", "kandu"],
+  yellow: ["పసుపు", "पीला", "पीली", "மஞ்சள்", "ಹಳದಿ", "pasupu", "peela", "manjal", "haladi"],
+  grey: ["బూడిద", "स्लेटी", "சாம்பல்", "ಬೂದು", "boodida", "sambal", "boodu"],
+};
 export function parseColour(text) {
   const hex = text.match(/#[0-9a-f]{6}\b/i);
   if (hex) return colourPair(hex[0]);
   const word = Object.keys(COLOURS).find((w) => new RegExp(`\\b${w}\\b`, "i").test(text));
-  return word ? { ...colourPair(COLOURS[word]), name: word } : null;
+  if (word) return { ...colourPair(COLOURS[word]), name: word };
+  const lower = text.toLowerCase();
+  const alias = Object.keys(COLOUR_ALIASES).find((w) => COLOUR_ALIASES[w].some((a) => (/^[a-z]+$/.test(a) ? new RegExp(`\\b${a}\\b`).test(lower) : lower.includes(a))));
+  return alias ? { ...colourPair(COLOURS[alias]), name: alias } : null;
 }
 
 // ---- text helpers --------------------------------------------------------------------------------
 const clean = (s) => s.replace(/^[\s:=\-–—"“'”]+|[\s"“'”.,;!]+$/g, "").replace(/\s+/g, " ").trim();
 const stripLead = (s) => s.replace(/^(?:is|are|will be|should be|would be|as|to|be|called|named|it|the|my|our|a|an)\b\s*/i, "");
 const lead = (s) => { let prev; do { prev = s; s = stripLead(clean(s)); } while (s !== prev); return s; };
-export const SKIP = /^(skip|no|none|nothing|nope|keep( it)?|default|same|no change|n\/a|-|leave it|not needed)\.?$/i;
+export const SKIP = /^(skip|no|none|nothing|nope|keep( it)?|default|same|no change|n\/a|-|leave it|not needed|vaddu|oddu|ledu|avasaram ledu|nahi|nahin|rehne do|chhodo|vendam|illai|beda|illa|వద్దు|ఒద్దు|లేదు|అవసరం లేదు|నహీ|नहीं|नही|रहने दो|छोड़ो|छोड़ दो|वेंडाम|வேண்டாம்|இல்லை|ಬೇಡ|ಇಲ್ಲ)\.?$/i;
 
+export const hasNonLatin = (s) => /[^\x00-\x7F]/.test(s);
 export function safeName(s, max = 40, extra = "") {
   const allowed = new RegExp(`[^A-Za-z0-9 .\\-${extra}]`, "g");
   s = lead(s).replace(allowed, "").replace(/\s+/g, " ").trim().replace(/^[^A-Za-z0-9]+/, "");
@@ -56,12 +73,12 @@ export function splitList(text) {
     const ch = text[i];
     if (ch === "(") depth++;
     if (ch === ")") depth = Math.max(0, depth - 1);
-    const and = depth === 0 ? text.slice(i).match(/^\s+(?:and|&)\s+/i) : null;
+    const and = depth === 0 ? text.slice(i).match(/^\s+(?:and|&|మరియు|और|மற்றும்|ಮತ್ತು)\s+/i) : null;
     if (and) { out.push(cur); cur = ""; i += and[0].length - 1; continue; }
     if (depth === 0 && /[,;\n]/.test(ch)) { out.push(cur); cur = ""; } else cur += ch;
   }
   out.push(cur);
-  return out.flatMap((p) => (/\(/.test(p) ? [p] : p.split(/\s*\/\s*/))).map((p) => clean(p.replace(/^(?:and|&)\s+/i, ""))).filter(Boolean);
+  return out.flatMap((p) => (/\(/.test(p) ? [p] : p.split(/\s*\/\s*/))).map((p) => clean(p.replace(/^(?:and|&|మరియు|और|மற்றும்|ಮತ್ತು)\s+/i, ""))).filter(Boolean);
 }
 
 export function keyFor(label, used = new Set()) {
@@ -190,6 +207,6 @@ export function toRequirements(s) {
 }
 
 // ---- grounding: keep only what the user's own words contain (guards a local AI's guesses) ------
-const norm = (t) => ` ${String(t).toLowerCase().replace(/[^a-z0-9#]+/g, " ").trim()} `;
+const norm = (t) => ` ${String(t).toLowerCase().replace(/[^\p{L}\p{M}\p{N}#]+/gu, " ").trim()} `;
 export const mentions = (message, value) => { const v = norm(value).trim(); return !!v && norm(message).includes(` ${v} `); };
 export const mentionsWords = (message, value) => norm(value).trim().split(" ").filter((w) => w.length > 2).every((w) => norm(message).includes(` ${w}`));

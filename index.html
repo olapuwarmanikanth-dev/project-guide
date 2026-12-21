@@ -184,11 +184,11 @@ const UI = {
 };
 
 const TRY = {
-  guest: L("Try it: open the live demo and press “Explore as a guest (read-only)”. The first load can take up to a minute.",
-           "Try చేయండి: live demo ఓపెన్ చేసి “Explore as a guest (read-only)” నొక్కండి. మొదటిసారి load అవ్వడానికి ఒక నిమిషం పట్టవచ్చు.",
-           "आज़माएँ: live demo खोलें और “Explore as a guest (read-only)” दबाएँ। पहली बार load होने में एक मिनट लग सकता है।",
-           "முயற்சி செய்யுங்கள்: live demo-வைத் திறந்து “Explore as a guest (read-only)” அழுத்துங்கள். முதல் முறை load ஆக ஒரு நிமிடம் ஆகலாம்.",
-           "ಪ್ರಯತ್ನಿಸಿ: live demo ತೆರೆದು “Explore as a guest (read-only)” ಒತ್ತಿ. ಮೊದಲ ಬಾರಿ load ಆಗಲು ಒಂದು ನಿಮಿಷ ಬೇಕಾಗಬಹುದು."),
+  guest: L("Try it: open the live demo and press “Enter the demo”. The first load can take up to a minute.",
+           "Try చేయండి: live demo ఓపెన్ చేసి “Enter the demo” నొక్కండి. మొదటిసారి load అవ్వడానికి ఒక నిమిషం పట్టవచ్చు.",
+           "आज़माएँ: live demo खोलें और “Enter the demo” दबाएँ। पहली बार load होने में एक मिनट लग सकता है।",
+           "முயற்சி செய்யுங்கள்: live demo-வைத் திறந்து “Enter the demo” அழுத்துங்கள். முதல் முறை load ஆக ஒரு நிமிடம் ஆகலாம்.",
+           "ಪ್ರಯತ್ನಿಸಿ: live demo ತೆರೆದು “Enter the demo” ಒತ್ತಿ. ಮೊದಲ ಬಾರಿ load ಆಗಲು ಒಂದು ನಿಮಿಷ ಬೇಕಾಗಬಹುದು."),
   open: L("Try it: open the live demo. No sign-in is needed and all data is synthetic. The first load can take up to a minute.",
           "Try చేయండి: live demo ఓపెన్ చేయండి. Sign-in అవసరం లేదు, data అంతా synthetic. మొదటిసారి load అవ్వడానికి ఒక నిమిషం పట్టవచ్చు.",
           "आज़माएँ: live demo खोलें। Sign-in की ज़रूरत नहीं, सारा data synthetic है। पहली बार load होने में एक मिनट लग सकता है।",
@@ -229,12 +229,12 @@ const CH = [
              "GitHub link खोलें। हर project page पर README है: विवरण, screenshots, test results और Live demo link।",
              "GitHub link-ஐத் திறக்கவும். ஒவ்வொரு project page-இலும் README உள்ளது: விளக்கம், screenshots, test results மற்றும் Live demo link.",
              "GitHub link ತೆರೆಯಿರಿ. ಪ್ರತಿ project page ನಲ್ಲಿ README ಇದೆ: ವಿವರಣೆ, screenshots, test results ಮತ್ತು Live demo link.") },
-    { type: "browser", url: "ragkb-web.onrender.com/login", buttons: ["Explore as a guest (read-only)"],
-      cap: L("Click Live demo. On the LiDAR QA, RAG and Workflow projects, press “Explore as a guest (read-only)” to look around without a password.",
-             "Live demo నొక్కండి. LiDAR QA, RAG, Workflow projects లో password లేకుండా చూడడానికి “Explore as a guest (read-only)” నొక్కండి.",
-             "Live demo दबाएँ। LiDAR QA, RAG और Workflow projects में बिना password देखने के लिए “Explore as a guest (read-only)” दबाएँ।",
-             "Live demo-வை அழுத்துங்கள். LiDAR QA, RAG, Workflow projects-இல் password இல்லாமல் பார்க்க “Explore as a guest (read-only)” அழுத்துங்கள்.",
-             "Live demo ಒತ್ತಿ. LiDAR QA, RAG, Workflow projects ನಲ್ಲಿ password ಇಲ್ಲದೆ ನೋಡಲು “Explore as a guest (read-only)” ಒತ್ತಿ.") },
+    { type: "browser", url: "ragkb-web.onrender.com/login", buttons: ["Enter the demo"],
+      cap: L("Click Live demo. On the LiDAR QA, RAG and Workflow projects, press “Enter the demo” to look around without a password.",
+             "Live demo నొక్కండి. LiDAR QA, RAG, Workflow projects లో password లేకుండా చూడడానికి “Enter the demo” నొక్కండి.",
+             "Live demo दबाएँ। LiDAR QA, RAG और Workflow projects में बिना password देखने के लिए “Enter the demo” दबाएँ।",
+             "Live demo-வை அழுத்துங்கள். LiDAR QA, RAG, Workflow projects-இல் password இல்லாமல் பார்க்க “Enter the demo” அழுத்துங்கள்.",
+             "Live demo ಒತ್ತಿ. LiDAR QA, RAG, Workflow projects ನಲ್ಲಿ password ಇಲ್ಲದೆ ನೋಡಲು “Enter the demo” ಒತ್ತಿ.") },
     { type: "flow", steps: [L("Code → Download ZIP, or git clone", "Code → Download ZIP, లేదా git clone", "Code → Download ZIP, या git clone", "Code → Download ZIP, அல்லது git clone", "Code → Download ZIP, ಅಥವಾ git clone"),
                            L("Copy .env.example to .env", ".env.example ని .env గా copy", ".env.example को .env में copy", ".env.example-ஐ .env ஆக copy", ".env.example ಅನ್ನು .env ಆಗಿ copy"),
                            same("docker compose up --build"),
@@ -283,7 +283,7 @@ const CH = [
              "Versioned rules हर बार एक जैसा नतीजा देते हैं। 3D viewer, roles, audit log और optional AI सुझाव हैं जिन्हें सिर्फ़ इंसान confirm करता है।",
              "Versioned rules ஒவ்வொரு முறையும் ஒரே முடிவைத் தருகின்றன. 3D viewer, roles, audit log, மனிதர் மட்டுமே confirm செய்யும் optional AI குறிப்புகள் உள்ளன.",
              "Versioned rules ಪ್ರತಿ ಬಾರಿಯೂ ಒಂದೇ ಫಲಿತಾಂಶ ಕೊಡುತ್ತವೆ. 3D viewer, roles, audit log, ಮನುಷ್ಯ ಮಾತ್ರ confirm ಮಾಡಬಹುದಾದ optional AI ಸಲಹೆಗಳು ಇವೆ.") },
-    { type: "browser", url: "lidar-qa-web.onrender.com", buttons: ["Explore as a guest (read-only)"], cap: TRY.guest },
+    { type: "browser", url: "lidar-qa-web.onrender.com", buttons: ["Enter the demo"], cap: TRY.guest },
     { type: "terminal", lines: [...clone("lidar-annotation-qa-platform"), "cp .env.example .env   # set JWT_SECRET and DEMO_PASSWORD", "docker compose up --build", "# open http://localhost:8080"], cap: COPY("localhost:8080") },
    ] },
 
@@ -358,7 +358,7 @@ const CH = [
              "यह अंदाज़ा नहीं लगाता, हर team के documents अलग रखता है, और दोहराए जा सकने वाले evaluation से जवाबों की quality मापता है।",
              "இது ஊகிப்பதில்லை, ஒவ்வொரு team-இன் documents-ஐயும் தனியாக வைக்கிறது, மீண்டும் செய்யக்கூடிய evaluation மூலம் பதில்களின் தரத்தை அளக்கிறது.",
              "ಇದು ಊಹಿಸುವುದಿಲ್ಲ, ಪ್ರತಿ team ನ documents ಬೇರೆಯಾಗಿ ಇಡುತ್ತದೆ, ಮತ್ತೆ ಮಾಡಬಹುದಾದ evaluation ಮೂಲಕ ಉತ್ತರಗಳ ಗುಣಮಟ್ಟ ಅಳೆಯುತ್ತದೆ.") },
-    { type: "browser", url: "ragkb-web.onrender.com", buttons: ["Explore as a guest (read-only)"], cap: TRY.guest },
+    { type: "browser", url: "ragkb-web.onrender.com", buttons: ["Enter the demo"], cap: TRY.guest },
     { type: "terminal", lines: [...clone("enterprise-rag-knowledge-platform"), "cp .env.example .env   # set JWT_SECRET, DEMO_PASSWORD, POSTGRES_PASSWORD", "docker compose up --build", "# open http://localhost:8080"], cap: COPY("localhost:8080") },
    ] },
 
@@ -387,7 +387,7 @@ const CH = [
              "Safety के लिए बना है: tools की permissions हैं, हर run record होता है, और हर organisation का data अलग रहता है।",
              "பாதுகாப்புக்காக உருவாக்கப்பட்டது: tools-க்கு permissions உண்டு, ஒவ்வொரு run-உம் பதிவாகிறது, ஒவ்வொரு organisation-இன் data-வும் தனியாக இருக்கும்.",
              "ಸುರಕ್ಷತೆಗಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ: tools ಗೆ permissions ಇವೆ, ಪ್ರತಿ run ದಾಖಲಾಗುತ್ತದೆ, ಪ್ರತಿ organisation ನ data ಪ್ರತ್ಯೇಕವಾಗಿರುತ್ತದೆ.") },
-    { type: "browser", url: "wf-automation-web.onrender.com", buttons: ["Explore as a guest (read-only)"], cap: TRY.guest },
+    { type: "browser", url: "wf-automation-web.onrender.com", buttons: ["Enter the demo"], cap: TRY.guest },
     { type: "terminal", lines: [...clone("agentic-business-workflow-automation"), "export JWT_SECRET=<random> WEBHOOK_MASTER_SECRET=<random> DEMO_PASSWORD=<yours>", "docker compose up --build", "# open http://localhost:8080"],
       cap: L("Your own copy: clone it, set three secrets as environment variables, start it with Docker, then open localhost:8080.",
              "మీ సొంత copy: clone చేసి, మూడు secrets ని environment variables గా పెట్టి, Docker తో start చేసి localhost:8080 ఓపెన్ చేయండి.",
@@ -551,8 +551,8 @@ const CH = [
 // ---- per-project "step by step" and "fit it to your requirements" scenes -----------------------
 const OPEN = (host) => L(`Open ${host} (the first load can take a minute)`, `${host} ఓపెన్ చేయండి (మొదటిసారి ఒక నిమిషం పట్టవచ్చు)`,
   `${host} खोलें (पहली बार एक मिनट लग सकता है)`, `${host} திறக்கவும் (முதல் முறை ஒரு நிமிடம் ஆகலாம்)`, `${host} ತೆರೆಯಿರಿ (ಮೊದಲ ಬಾರಿ ಒಂದು ನಿಮಿಷ ಬೇಕಾಗಬಹುದು)`);
-const GUEST = L("Press “Explore as a guest (read-only)”", "“Explore as a guest (read-only)” నొక్కండి", "“Explore as a guest (read-only)” दबाएँ",
-  "“Explore as a guest (read-only)” அழுத்துங்கள்", "“Explore as a guest (read-only)” ಒತ್ತಿ");
+const GUEST = L("Press “Enter the demo”", "“Enter the demo” నొక్కండి", "“Enter the demo” दबाएँ",
+  "“Enter the demo” அழுத்துங்கள்", "“Enter the demo” ಒತ್ತಿ");
 const WALK_GUEST = L("Follow these steps on the live demo. As a guest you can open every page, but nothing can be changed.",
   "Live demo లో ఈ steps follow చేయండి. Guest గా ప్రతి page చూడొచ్చు, కానీ ఏదీ మార్చలేరు.",
   "Live demo पर ये steps follow करें। Guest के रूप में हर page देख सकते हैं, पर कुछ बदल नहीं सकते।",
@@ -748,7 +748,7 @@ function renderChrome() {
   const c = CH[cur];
   $("links").innerHTML = `<a class="linkbtn" href="${c.repo ? GH + c.repo : GH.slice(0, -1)}" target="_blank" rel="noopener">${esc(tr(UI.github))}</a>` +
     (c.live ? `<a class="linkbtn primary" href="${c.live}" target="_blank" rel="noopener">${esc(tr(UI.live))}</a>` : "") +
-    (["taskflow", "customizer"].includes(c.id) ? `<a class="linkbtn primary" href="./customize/">${esc(tr(CUST))}</a>` : "") +
+    (["taskflow", "customizer"].includes(c.id) ? `<a class="linkbtn primary" href="./customize/?lang=${lang}">${esc(tr(CUST))}</a>` : "") +
     (ONLY ? `<a class="linkbtn" href="./?lang=${lang}">${esc(tr(ALL))}</a>` : "");
   $("voice").textContent = tr(voice ? UI.voiceOn : UI.voiceOff);
   $("voice").setAttribute("aria-pressed", String(voice));

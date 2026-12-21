@@ -22,7 +22,8 @@ Nothing is uploaded: the page loads its own files from this site, and the requir
 
 - Only TaskFlow can be customized for now.
 - A browser cannot run the project's tests; the report says so and explains how to run them.
-- The built-in rules understand English. A local AI helps with longer or unusual sentences, but its answers are filtered and you should still check the panel before building.
+- The page and the chat speak English, Telugu, Hindi, Tamil and Kannada (🌐 menu, or `?lang=te|hi|ta|kn`). In any language you can answer the questions one by one; role, stage and field names can be written in your own script. The app and company names must use English letters (the template requires it). Writing everything in one long sentence works in English; in other languages it needs the optional local AI.
+- A local AI helps with longer or unusual sentences, but its answers are filtered and you should still check the panel before building.
 - To run the downloaded app you need Docker Desktop (see "Run it" in its README).
 
 ## Rebuild the bundles
