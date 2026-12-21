@@ -138,7 +138,8 @@
 "use strict";
 const GH = "https://github.com/olapuwarmanikanth-dev/";
 // Chapters whose project the chat customizer can change, and the template it uses.
-const CUST_PROJECT = { taskflow: "taskflow", customizer: "taskflow", lidar: "lidar-qa", rag: "rag-kb", workflow: "workflow" };
+const CUST_PROJECT = { taskflow: "taskflow", customizer: "taskflow", lidar: "lidar-qa", rag: "rag-kb", workflow: "workflow",
+  opsdash: "ops-dash", codereview: "code-review", finrisk: "fin-risk", salesforce: "sales-crm" };
 const LANGS = ["en", "te", "hi", "ta", "kn"];
 const L = (en, te, hi, ta, kn) => ({ en, te, hi, ta, kn });
 const same = (s) => L(s, s, s, s, s);
@@ -660,6 +661,7 @@ const EXTRA = {
       L("Data quality: rejected rows with file and line", "Data quality: file, line తో rejected rows", "Data quality: file और line के साथ rejected rows", "Data quality: file, line உடன் rejected rows", "Data quality: file, line ಜೊತೆ rejected rows"),
       L("Metric dictionary: how each KPI is calculated", "Metric dictionary: ప్రతి KPI ఎలా లెక్కిస్తారు", "Metric dictionary: हर KPI कैसे निकाला जाता है", "Metric dictionary: ஒவ்வொரு KPI-யும் எப்படி கணக்கிடப்படுகிறது", "Metric dictionary: ಪ್ರತಿ KPI ಹೇಗೆ ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತದೆ")] },
     custom: { cap: CUSTOM_CAP, rows: ROWS(
+      [CHAT_ROW_NC, "💬 " + "olapuwarmanikanth-dev.github.io/project-guide/customize"],
       [OWN_DATA, "data/raw/*.csv (columns: docs/data-dictionary.md)"],
       [L("Size of the synthetic data", "Synthetic data పరిమాణం", "Synthetic data का आकार", "Synthetic data அளவு", "Synthetic data ಗಾತ್ರ"), "opsdash generate --days --orders-per-day"],
       [L("Your KPI definitions", "మీ KPI definitions", "आपकी KPI definitions", "உங்கள் KPI definitions", "ನಿಮ್ಮ KPI definitions"), "backend/metrics/metric_definitions.yaml"],
@@ -676,6 +678,7 @@ const EXTRA = {
     custom: { cap: L("Most behaviour is configuration, not code: change these records in Setup to match your sales process.", "చాలా behaviour code కాదు, configuration: మీ sales process కి తగ్గట్టు Setup లో ఈ records మార్చండి.",
                      "ज़्यादातर behaviour code नहीं, configuration है: अपने sales process के हिसाब से Setup में ये records बदलें।", "பெரும்பாலான behaviour code அல்ல, configuration: உங்கள் sales process-க்கு ஏற்ப Setup-இல் இந்த records-ஐ மாற்றுங்கள்.",
                      "ಹೆಚ್ಚಿನ behaviour code ಅಲ್ಲ, configuration: ನಿಮ್ಮ sales process ಗೆ ತಕ್ಕಂತೆ Setup ನಲ್ಲಿ ಈ records ಬದಲಿಸಿ."), rows: ROWS(
+      [CHAT_ROW_NC, "💬 " + "olapuwarmanikanth-dev.github.io/project-guide/customize"],
       [L("Which team gets which lead", "ఏ lead ఏ team కి", "कौन-सा lead किस team को", "எந்த lead எந்த team-க்கு", "ಯಾವ lead ಯಾವ team ಗೆ"), "Lead_Routing_Rule__mdt"],
       [L("Follow-up task for each stage", "ప్రతి stage కి follow-up task", "हर stage का follow-up task", "ஒவ்வொரு stage-க்கும் follow-up task", "ಪ್ರತಿ stage ಗೆ follow-up task"), "Stage_Follow_Up_Rule__mdt"],
       [L("Onboarding checklist steps", "Onboarding checklist steps", "Onboarding checklist steps", "Onboarding checklist steps", "Onboarding checklist steps"), "Onboarding_Template_Item__mdt"],
@@ -689,6 +692,7 @@ const EXTRA = {
       L("Open the web UI to browse scans", "Scans చూడడానికి web UI ఓపెన్", "Scans देखने के लिए web UI खोलें", "Scans பார்க்க web UI திறக்கவும்", "Scans ನೋಡಲು web UI ತೆರೆಯಿರಿ"),
       L("Review only your changes: --base main", "మీ మార్పులు మాత్రమే review: --base main", "सिर्फ़ अपने बदलाव review: --base main", "உங்கள் மாற்றங்களை மட்டும் review: --base main", "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಮಾತ್ರ review: --base main")] },
     custom: { cap: CUSTOM_CAP, rows: ROWS(
+      [CHAT_ROW_NC, "💬 " + "olapuwarmanikanth-dev.github.io/project-guide/customize"],
       [L("Which repositories it may read", "ఏ repositories చదవొచ్చు", "कौन-सी repositories पढ़ सकता है", "எந்த repositories-ஐப் படிக்கலாம்", "ಯಾವ repositories ಓದಬಹುದು"), ".env → ALLOWED_REPO_ROOTS"],
       [AI_SWITCH, ".env → AI_PROVIDER, or --ai off | mock | anthropic"],
       [L("When CI should fail", "CI ఎప్పుడు fail అవ్వాలి", "CI कब fail हो", "CI எப்போது fail ஆக வேண்டும்", "CI ಯಾವಾಗ fail ಆಗಬೇಕು"), "--fail-on high"],
@@ -702,6 +706,7 @@ const EXTRA = {
       L("Data & quality: the checks on the price data", "Data & quality: price data పై checks", "Data & quality: price data की जाँच", "Data & quality: price data மீதான checks", "Data & quality: price data ಮೇಲಿನ checks"),
       L("New backtest: pick a strategy and its parameters", "New backtest: strategy, parameters ఎంచుకోండి", "New backtest: strategy और parameters चुनें", "New backtest: strategy, parameters தேர்ந்தெடுங்கள்", "New backtest: strategy, parameters ಆಯ್ಕೆಮಾಡಿ")] },
     custom: { cap: CUSTOM_CAP, rows: ROWS(
+      [CHAT_ROW_NC, "💬 " + "olapuwarmanikanth-dev.github.io/project-guide/customize"],
       [L("Your own price data (OHLCV CSV)", "మీ సొంత price data (OHLCV CSV)", "आपका अपना price data (OHLCV CSV)", "உங்கள் சொந்த price data (OHLCV CSV)", "ನಿಮ್ಮ ಸ್ವಂತ price data (OHLCV CSV)"), "finrisk import FILE --symbol S --timeframe 1d"],
       [L("Strategy and parameters", "Strategy, parameters", "Strategy और parameters", "Strategy, parameters", "Strategy, parameters"), "New backtest page, or finrisk backtest --params"],
       [L("Assistant: offline or Claude", "Assistant: offline లేదా Claude", "Assistant: offline या Claude", "Assistant: offline அல்லது Claude", "Assistant: offline ಅಥವಾ Claude"), ".env → LLM_PROVIDER"],

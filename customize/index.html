@@ -118,6 +118,10 @@ const PROJECTS = {
   "lidar-qa": { name: "LiDAR Annotation QA", repo: "lidar-annotation-qa-platform", slots: ["app_name", "colour"] },
   "rag-kb": { name: "Knowledge Assistant", repo: "enterprise-rag-knowledge-platform", slots: ["app_name", "company_name", "colour"] },
   workflow: { name: "Workflow Automation", repo: "agentic-business-workflow-automation", slots: ["app_name", "company_name", "colour"] },
+  "ops-dash": { name: "Operations analytics", repo: "operations-data-analytics-dashboard", slots: ["app_name", "colour"] },
+  "code-review": { name: "revagent (code review)", repo: "ai-code-review-testing-agent", slots: ["app_name", "colour"] },
+  "fin-risk": { name: "Research and risk lab", repo: "financial-research-risk-assistant", slots: ["app_name", "colour"] },
+  "sales-crm": { name: "Sales CRM (Salesforce)", repo: "salesforce-sales-crm-automation", slots: ["app_name", "colour"], oneColour: true },
 };
 let project = PROJECTS[new URLSearchParams(location.search).get("project")] ? new URLSearchParams(location.search).get("project") : "taskflow";
 const P = () => PROJECTS[project];
@@ -156,7 +160,7 @@ function applyStatic() {
   $("say").placeholder = T.placeholder; $("f-colour").placeholder = T.colourPh; $("add-field").textContent = T.addField;
   $("check").textContent = T.check; $("build").textContent = T.build; $("ai-connect").textContent = T.aiConnect;
   // These four hold fixed markup from i18n.js (links and code), never user input.
-  $("t-ai").innerHTML = T.aiBlurb; $("ai-help").innerHTML = T.aiHelp; $("t-get").innerHTML = app(T.get); $("t-how").innerHTML = T.how;
+  $("t-ai").innerHTML = T.aiBlurb; $("ai-help").innerHTML = T.aiHelp; $("t-get").innerHTML = P().oneColour ? T.getSf : app(T.get); $("t-how").innerHTML = T.how;
 }
 for (const [k, v] of Object.entries(LANGS)) $("lang").add(new Option(v, k, false, k === lang));
 $("lang").onchange = () => {
@@ -309,7 +313,9 @@ let templateReady = useTemplate(project);
 
 $("check").onclick = async () => {
   setStatus(T.checking); await templateReady;
-  const reqJson = JSON.stringify({ ...C.toRequirements(allowed(state)), template: project });
+  const req = { ...C.toRequirements(allowed(state)), template: project };
+  if (P().oneColour && req.theme) { delete req.theme.accent_dark; }  // Salesforce: one header colour
+  const reqJson = JSON.stringify(req);
   const res = JSON.parse(runner.check(reqJson));
   const probs = $("problems"), plan = $("plan");
   if (!res.ok) {
@@ -333,7 +339,7 @@ $("build").onclick = async () => {
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([bytes], { type: "application/zip" })), download: `${name}.zip` });
   document.body.appendChild(a); a.click(); a.remove();
   setStatus(T.downloaded(name, (bytes.length / 1e6).toFixed(1)));
-  say(T.done(name));
+  say(P().oneColour ? T.doneSf(name) : T.done(name));
 };
 
 // ---- optional local AI (Ollama on this computer) ----------------------------------------------
