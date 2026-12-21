@@ -2,9 +2,9 @@
 
 Usage (from the project-guide folder):
 
-    python customize/tools/build_bundle.py ../ai-project-management-saas main ../privacy-first-project-customizer
+    python customize/tools/build_bundle.py ../ai-project-management-saas main ../privacy-first-project-customizer taskflow
 
-Writes customize/bundle/taskflow.json (every Git-tracked file of the template at that ref, minus
+Writes customize/bundle/<template>.json (every Git-tracked file of the template at that ref, minus
 files the customizer's secret filter excludes) and customize/bundle/engine.json (the customizer's
 Python sources at its current commit). Both record the exact commit they came from.
 """
@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 template_repo, ref, engine_repo = Path(sys.argv[1]).resolve(), sys.argv[2], Path(sys.argv[3]).resolve()
+template_id = sys.argv[4] if len(sys.argv) > 4 else "taskflow"
 sys.path.insert(0, str(engine_repo))
 from customizer.copier import is_sensitive  # noqa: E402
 
@@ -48,9 +49,9 @@ for line in git(template_repo, "ls-tree", "-r", "-z", ref).split(b"\0"):
     except UnicodeDecodeError:
         entry["b"] = base64.b64encode(data).decode("ascii")
     files[path] = entry
-bundle = {"template": "taskflow", "repository": "olapuwarmanikanth-dev/ai-project-management-saas",
+bundle = {"template": template_id, "repository": "olapuwarmanikanth-dev/" + template_repo.name,
           "commit": commit, "excluded": sorted(excluded), "files": files}
-(out_dir / "taskflow.json").write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+(out_dir / f"{template_id}.json").write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 engine_commit = git(engine_repo, "rev-parse", "HEAD").decode().strip()
 sources = {}

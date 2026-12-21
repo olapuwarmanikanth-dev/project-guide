@@ -137,6 +137,8 @@
 <script>
 "use strict";
 const GH = "https://github.com/olapuwarmanikanth-dev/";
+// Chapters whose project the chat customizer can change, and the template it uses.
+const CUST_PROJECT = { taskflow: "taskflow", customizer: "taskflow", lidar: "lidar-qa", rag: "rag-kb", workflow: "workflow" };
 const LANGS = ["en", "te", "hi", "ta", "kn"];
 const L = (en, te, hi, ta, kn) => ({ en, te, hi, ta, kn });
 const same = (s) => L(s, s, s, s, s);
@@ -573,6 +575,10 @@ const CUSTOM_CAP = L("To fit your requirements, change these settings and data. 
   "ನಿಮ್ಮ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ಈ settings, data ಬದಲಿಸಿ. ಪ್ರತಿ ಸಾಲು ಏನು, ಎಲ್ಲಿ ಬದಲಿಸಬೇಕು ಎಂದು ತೋರಿಸುತ್ತದೆ. Code ಬದಲಿಸುವ ಅಗತ್ಯವಿಲ್ಲ.");
 const OWN_DATA = L("Your own data", "మీ సొంత data", "आपका अपना data", "உங்கள் சொந்த data", "ನಿಮ್ಮ ಸ್ವಂತ data");
 const AI_SWITCH = L("AI: off / mock, or Claude", "AI: off / mock, లేదా Claude", "AI: off / mock, या Claude", "AI: off / mock, அல்லது Claude", "AI: off / mock, ಅಥವಾ Claude");
+const CHAT_ROW = L("No coding: name, organisation and colour by chat (button below)", "Coding లేకుండా: పేరు, సంస్థ, colour chat ద్వారా (కింద button)",
+  "बिना coding: नाम, संस्था और colour chat से (नीचे button)", "Coding இல்லாமல்: பெயர், நிறுவனம், colour chat மூலம் (கீழே button)", "Coding ಇಲ್ಲದೆ: ಹೆಸರು, ಸಂಸ್ಥೆ, colour chat ಮೂಲಕ (ಕೆಳಗೆ button)");
+const CHAT_ROW_NC = L("No coding: name and colour by chat (button below)", "Coding లేకుండా: పేరు, colour chat ద్వారా (కింద button)",
+  "बिना coding: नाम और colour chat से (नीचे button)", "Coding இல்லாமல்: பெயர், colour chat மூலம் (கீழே button)", "Coding ಇಲ್ಲದೆ: ಹೆಸರು, colour chat ಮೂಲಕ (ಕೆಳಗೆ button)");
 const ROWS = (...r) => r.map(([what, where]) => ({ what, where }));
 
 const EXTRA = {
@@ -582,6 +588,7 @@ const EXTRA = {
       L("Findings: open a finding, then jump to its box in the 3D Viewer", "Findings: ఒక finding ఓపెన్ చేసి, 3D Viewer లో దాని box కి వెళ్ళండి", "Findings: एक finding खोलें, फिर 3D Viewer में उसके box पर जाएँ", "Findings: ஒரு finding-ஐத் திறந்து, 3D Viewer-இல் அதன் box-க்குச் செல்லுங்கள்", "Findings: ಒಂದು finding ತೆರೆದು, 3D Viewer ನಲ್ಲಿ ಅದರ box ಗೆ ಹೋಗಿ"),
       L("Rule sets, SOP & calibration: the rules and their limits", "Rule sets, SOP & calibration: rules, వాటి limits", "Rule sets, SOP & calibration: rules और उनकी limits", "Rule sets, SOP & calibration: rules, அவற்றின் limits", "Rule sets, SOP & calibration: rules, ಅವುಗಳ limits")] },
     custom: { cap: CUSTOM_CAP, rows: ROWS(
+      [CHAT_ROW_NC, "💬 " + "olapuwarmanikanth-dev.github.io/project-guide/customize"],
       [L("Your own annotation files", "మీ సొంత annotation files", "आपकी अपनी annotation files", "உங்கள் சொந்த annotation files", "ನಿಮ್ಮ ಸ್ವಂತ annotation files"), "Datasets → import JSON / CSV"],
       [L("Your classes, thresholds, severities", "మీ classes, thresholds, severities", "आपकी classes, thresholds, severities", "உங்கள் classes, thresholds, severities", "ನಿಮ್ಮ classes, thresholds, severities"), "Rule sets (admin) → new version"],
       [AI_SWITCH, ".env → AI_PROVIDER"],
@@ -611,6 +618,7 @@ const EXTRA = {
       L("Click a citation to see the exact passage", "Citation నొక్కి exact passage చూడండి", "Citation पर click करके exact passage देखें", "Citation-ஐ click செய்து exact passage பாருங்கள்", "Citation click ಮಾಡಿ exact passage ನೋಡಿ"),
       L("Documents: browse the indexed files", "Documents: index అయిన files చూడండి", "Documents: index हुई files देखें", "Documents: index செய்யப்பட்ட files பாருங்கள்", "Documents: index ಆದ files ನೋಡಿ")] },
     custom: { cap: CUSTOM_CAP, rows: ROWS(
+      [CHAT_ROW, "💬 " + "olapuwarmanikanth-dev.github.io/project-guide/customize"],
       [L("Your own documents", "మీ సొంత documents", "आपके अपने documents", "உங்கள் சொந்த documents", "ನಿಮ್ಮ ಸ್ವಂತ documents"), "Documents → upload PDF, DOCX, MD, TXT, CSV"],
       [L("Chunk size and overlap", "Chunk size, overlap", "Chunk size और overlap", "Chunk size, overlap", "Chunk size, overlap"), ".env → DEFAULT_CHUNK_SIZE_CHARS"],
       [L("How strict answers are", "Answers ఎంత strict గా ఉండాలి", "Answers कितने strict हों", "Answers எவ்வளவு strict", "Answers ಎಷ್ಟು strict"), ".env → MIN_RETRIEVAL_SCORE, DEFAULT_TOP_K"],
@@ -625,6 +633,7 @@ const EXTRA = {
       L("Connectors & sandbox: which tools are allowed", "Connectors & sandbox: ఏ tools కి అనుమతి ఉంది", "Connectors & sandbox: किन tools की अनुमति है", "Connectors & sandbox: எந்த tools-க்கு அனுமதி", "Connectors & sandbox: ಯಾವ tools ಗೆ ಅನುಮತಿ"),
       L("Own copy: sign in as editor@demo.local, run a template, approve it", "సొంత copy: editor@demo.local గా sign in చేసి, template run చేసి approve చేయండి", "अपनी copy: editor@demo.local से sign in करें, template चलाएँ, approve करें", "சொந்த copy: editor@demo.local ஆக sign in செய்து, template run செய்து approve செய்யுங்கள்", "ಸ್ವಂತ copy: editor@demo.local ಆಗಿ sign in ಮಾಡಿ, template run ಮಾಡಿ approve ಮಾಡಿ")] },
     custom: { cap: CUSTOM_CAP, rows: ROWS(
+      [CHAT_ROW, "💬 " + "olapuwarmanikanth-dev.github.io/project-guide/customize"],
       [L("Your own workflow", "మీ సొంత workflow", "आपका अपना workflow", "உங்கள் சொந்த workflow", "ನಿಮ್ಮ ಸ್ವಂತ workflow"), "Workflows → New from template"],
       [L("Limits: AI calls, tokens, cost, time", "Limits: AI calls, tokens, cost, time", "Limits: AI calls, tokens, cost, time", "Limits: AI calls, tokens, cost, time", "Limits: AI calls, tokens, cost, time"), "limits in the workflow definition JSON"],
       [AI_SWITCH, ".env → LLM_PROVIDER"],
@@ -748,7 +757,7 @@ function renderChrome() {
   const c = CH[cur];
   $("links").innerHTML = `<a class="linkbtn" href="${c.repo ? GH + c.repo : GH.slice(0, -1)}" target="_blank" rel="noopener">${esc(tr(UI.github))}</a>` +
     (c.live ? `<a class="linkbtn primary" href="${c.live}" target="_blank" rel="noopener">${esc(tr(UI.live))}</a>` : "") +
-    (["taskflow", "customizer"].includes(c.id) ? `<a class="linkbtn primary" href="./customize/?lang=${lang}">${esc(tr(CUST))}</a>` : "") +
+    (CUST_PROJECT[c.id] ? `<a class="linkbtn primary" href="./customize/?project=${CUST_PROJECT[c.id]}&lang=${lang}">${esc(tr(CUST))}</a>` : "") +
     (ONLY ? `<a class="linkbtn" href="./?lang=${lang}">${esc(tr(ALL))}</a>` : "");
   $("voice").textContent = tr(voice ? UI.voiceOn : UI.voiceOff);
   $("voice").setAttribute("aria-pressed", String(voice));

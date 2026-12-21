@@ -18,14 +18,18 @@ from pathlib import Path
 from customizer import config, engine, patcher
 from customizer.copier import CopyResult
 
-TEMPLATE = Path("/template/taskflow")
 WORK = Path("/work")
 META: dict = {}
 
 
 def load_template(meta_json: str) -> None:
+    """Select the template whose files the page wrote to /template/<id>."""
     META.clear()
     META.update(json.loads(meta_json))
+
+
+def _template() -> Path:
+    return Path("/template") / META["template"]
 
 
 def _problems(exc: Exception) -> list[str]:
@@ -36,7 +40,7 @@ def check(req_json: str) -> str:
     """Validate and dry-run. Returns {"ok", "problems"} or {"ok", "plan", "files"}."""
     try:
         req = config.parse(json.loads(req_json))
-        groups = engine.plan(req, TEMPLATE)
+        groups = engine.plan(req, _template())
     except (config.ConfigError, patcher.PatchError) as exc:
         return json.dumps({"ok": False, "problems": _problems(exc)})
     files = sorted({ch.path for _, chs in groups for ch in chs})
@@ -51,11 +55,11 @@ def _slug(name: str) -> str:
 def build(req_json: str, used_local_ai: bool) -> bytes:
     """Copy the template, apply every change group, write the report, return a ZIP."""
     req = config.parse(json.loads(req_json))
-    groups = engine.plan(req, TEMPLATE)
+    groups = engine.plan(req, _template())
     if WORK.exists():
         shutil.rmtree(WORK)
-    out = WORK / _slug(req.app_name or "taskflow-custom")
-    shutil.copytree(TEMPLATE, out)
+    out = WORK / _slug(req.app_name or f"{META['template']}-custom")
+    shutil.copytree(_template(), out)
     applied = [(title, patcher.apply(out, changes)) for title, changes in groups]
     copied = sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file())
     engine.write_report(req, out, CopyResult(copied, META.get("excluded", []), META.get("commit")), applied)

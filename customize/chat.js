@@ -136,7 +136,7 @@ const ANCHORS = [
   ["colour", /\b(?:brand\s+)?(?:colou?rs?|theme)\b/i],
   ["roles", /\b(?:roles?|user\s+types?|user\s+levels?|users?\s+are)\b/i],
   ["statuses", /\b(?:statuses|status(?:es)?\s+names?|stages?|columns?|workflow|phases?|steps)\b/i],
-  ["task_fields", /\b(?:extra\s+fields?|custom\s+fields?|fields?|add\s+fields?|track|store)\b/i],
+  ["task_fields", /\b(?:extra\s+fields?|custom\s+fields?|add\s+(?:an?\s+)?fields?|fields|track|store)\b/i],
 ];
 
 /** Find "keyword value" segments in a sentence. Returns { slot: rawText }. */
@@ -178,6 +178,12 @@ export function interpret(slot, raw) {
 export function understand(message, asking) {
   const text = message.trim();
   if (asking && SKIP.test(text)) return { skipped: asking, update: {} };
+  // A short reply to "what should it be called?" is the name, even if it contains a keyword
+  // such as "Field Desk" or "Colour Studio".
+  if ((asking === "app_name" || asking === "company_name") && !/[:=]/.test(text) && text.split(/\s+/).length <= 4) {
+    const direct = interpret(asking, text);
+    if (direct) return { update: direct };
+  }
   const update = {};
   const segs = segments(text);
   for (const [slot, raw] of Object.entries(segs)) Object.assign(update, interpret(slot, raw) || {});

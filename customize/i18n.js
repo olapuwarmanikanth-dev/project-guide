@@ -3,6 +3,11 @@
 export const LANGS = { en: "English", te: "తెలుగు", hi: "हिन्दी", ta: "தமிழ்", kn: "ಕನ್ನಡ" };
 
 const en = {
+  project: "Project",
+  introOther: "Tell the chat what you need, in plain words. It builds your own copy of %APP% with your product name and brand colour, and you download it as a ZIP. No coding needed.",
+  welcomeOther: "Hi! I'll make your own copy of %APP% with your product name and brand colour. Tell me in plain words, for example:",
+  switched: (n) => `Now customizing ${n}. I started fresh.`,
+  loadingProject: "Loading %APP%…",
   title: "🛠️ Customize TaskFlow in your browser",
   intro: "Tell the chat what you need, in plain words. It builds your own copy of TaskFlow (a team task manager) with your name, colours, roles, stages and extra fields, and you download it as a ZIP. No coding needed.",
   pills: ["🔒 Built inside your browser", "Nothing is uploaded", "No account", "Free", "Same engine as the command-line tool"],
@@ -26,7 +31,7 @@ const en = {
   aiConnect: "Connect to Ollama",
   aiHelp: "Could not reach Ollama at <code>http://localhost:11434</code>. Start Ollama, and allow this page once: <code>setx OLLAMA_ORIGINS \"https://olapuwarmanikanth-dev.github.io\"</code>, then restart Ollama. The chat works without it.",
   get: "<b>What you get:</b> a ZIP with the full TaskFlow source code changed to your requirements, plus <code>CUSTOMIZATION_REPORT.md</code> listing every change. To run it: unzip, install <a href=\"https://www.docker.com/products/docker-desktop/\" target=\"_blank\" rel=\"noopener\">Docker Desktop</a>, and follow “Run it” in the README inside the ZIP.",
-  how: "<b>How it works:</b> this page runs the <a href=\"https://github.com/olapuwarmanikanth-dev/privacy-first-project-customizer\" target=\"_blank\" rel=\"noopener\">Privacy-First Project Customizer</a> (Python) inside your browser with <a href=\"https://pyodide.org\" target=\"_blank\" rel=\"noopener\">Pyodide</a>, served from this site. Every change is an exact, checked edit; if anything does not fit, it stops and says why. The same requirements on the command line give the same files. Only TaskFlow can be customized for now.",
+  how: "<b>How it works:</b> this page runs the <a href=\"https://github.com/olapuwarmanikanth-dev/privacy-first-project-customizer\" target=\"_blank\" rel=\"noopener\">Privacy-First Project Customizer</a> (Python) inside your browser with <a href=\"https://pyodide.org\" target=\"_blank\" rel=\"noopener\">Pyodide</a>, served from this site. Every change is an exact, checked edit; if anything does not fit, it stops and says why. The same requirements on the command line give the same files. Four projects can be customized here: TaskFlow (name, organisation, colours, roles, stages, fields), and LiDAR Annotation QA, Knowledge Assistant and Workflow Automation (name and colour, plus the organisation name where the project has one).",
   q: {
     app_name: "What should your app be called? Use English letters (A–Z, 0–9). Or say “skip”.",
     company_name: "What is your company or organisation name? English letters. It is used in the demo data.",
@@ -71,6 +76,11 @@ const en = {
 };
 
 const te = {
+  project: "Project",
+  introOther: "మీకు ఏం కావాలో chat లో సాధారణ మాటల్లో చెప్పండి. అది మీ product పేరు, brand colour తో %APP% కి మీ సొంత copy తయారు చేస్తుంది; మీరు దాన్ని ZIP గా download చేసుకుంటారు. Coding అవసరం లేదు.",
+  welcomeOther: "నమస్తే! మీ product పేరు, brand colour తో %APP% కి మీ సొంత copy తయారు చేస్తాను. నా ప్రశ్నలకు ఒక్కొక్కటిగా జవాబు ఇవ్వండి; పేర్లు English అక్షరాల్లో.",
+  switched: (n) => `ఇప్పుడు ${n} customize చేస్తున్నాం. మొదటి నుంచి మొదలుపెట్టాను.`,
+  loadingProject: "%APP% load అవుతోంది…",
   title: "🛠️ TaskFlow ని మీ browser లోనే customize చేయండి",
   intro: "మీకు ఏం కావాలో chat లో సాధారణ మాటల్లో చెప్పండి. అది మీ పేరు, colours, roles, stages, extra fields తో TaskFlow (team task manager) కి మీ సొంత copy తయారు చేస్తుంది; మీరు దాన్ని ZIP గా download చేసుకుంటారు. Coding అవసరం లేదు.",
   pills: ["🔒 మీ browser లోనే తయారవుతుంది", "ఏదీ upload కాదు", "Account అవసరం లేదు", "ఉచితం", "Command-line tool లో ఉన్న అదే engine"],
@@ -94,7 +104,7 @@ const te = {
   aiConnect: "Ollama కి connect చేయి",
   aiHelp: "<code>http://localhost:11434</code> లో Ollama దొరకలేదు. Ollama start చేసి, ఈ page ని ఒక్కసారి allow చేయండి: <code>setx OLLAMA_ORIGINS \"https://olapuwarmanikanth-dev.github.io\"</code>, తర్వాత Ollama restart చేయండి. అది లేకపోయినా chat పనిచేస్తుంది.",
   get: "<b>మీకు వచ్చేది:</b> మీ requirements కి తగ్గట్టు మార్చిన పూర్తి TaskFlow source code ఉన్న ZIP, ప్రతి మార్పు list చేసే <code>CUSTOMIZATION_REPORT.md</code>. Run చేయడానికి: unzip చేసి, <a href=\"https://www.docker.com/products/docker-desktop/\" target=\"_blank\" rel=\"noopener\">Docker Desktop</a> install చేసి, ZIP లోని README లో “Run it” follow చేయండి.",
-  how: "<b>ఎలా పనిచేస్తుంది:</b> ఈ page <a href=\"https://github.com/olapuwarmanikanth-dev/privacy-first-project-customizer\" target=\"_blank\" rel=\"noopener\">Privacy-First Project Customizer</a> (Python) ని <a href=\"https://pyodide.org\" target=\"_blank\" rel=\"noopener\">Pyodide</a> తో మీ browser లోనే నడుపుతుంది. ప్రతి మార్పు ఖచ్చితంగా check చేసిన edit; ఏదైనా సరిపోకపోతే ఆగి కారణం చెప్తుంది. ప్రస్తుతానికి TaskFlow మాత్రమే customize చేయొచ్చు.",
+  how: "<b>ఎలా పనిచేస్తుంది:</b> ఈ page <a href=\"https://github.com/olapuwarmanikanth-dev/privacy-first-project-customizer\" target=\"_blank\" rel=\"noopener\">Privacy-First Project Customizer</a> (Python) ని <a href=\"https://pyodide.org\" target=\"_blank\" rel=\"noopener\">Pyodide</a> తో మీ browser లోనే నడుపుతుంది. ప్రతి మార్పు ఖచ్చితంగా check చేసిన edit; ఏదైనా సరిపోకపోతే ఆగి కారణం చెప్తుంది. ఇక్కడ 4 projects customize చేయొచ్చు: TaskFlow (పేరు, సంస్థ, colours, roles, stages, fields), LiDAR Annotation QA, Knowledge Assistant, Workflow Automation (పేరు, colour; project లో సంస్థ ఉంటే సంస్థ పేరు కూడా).",
   q: {
     app_name: "మీ app కి ఏ పేరు పెట్టాలి? English అక్షరాల్లో (A–Z, 0–9) type చేయండి. లేదా “వద్దు” అనండి.",
     company_name: "మీ company లేదా సంస్థ పేరు ఏమిటి? English అక్షరాల్లో. ఇది demo data లో వాడతారు.",
@@ -139,6 +149,11 @@ const te = {
 };
 
 const hi = {
+  project: "Project",
+  introOther: "Chat को सीधे शब्दों में बताइए कि आपको क्या चाहिए। यह आपके product के नाम और brand colour के साथ %APP% की आपकी अपनी copy बनाता है, और आप उसे ZIP के रूप में download करते हैं। Coding की ज़रूरत नहीं।",
+  welcomeOther: "नमस्ते! मैं आपके product के नाम और brand colour के साथ %APP% की आपकी अपनी copy बनाऊँगा। मेरे सवालों के एक-एक करके जवाब दें; नाम English अक्षरों में।",
+  switched: (n) => `अब ${n} customize कर रहे हैं। मैंने नए सिरे से शुरू किया।`,
+  loadingProject: "%APP% load हो रहा है…",
   title: "🛠️ TaskFlow को अपने browser में ही customize करें",
   intro: "Chat को सीधे शब्दों में बताइए कि आपको क्या चाहिए। यह आपके नाम, colours, roles, stages और extra fields के साथ TaskFlow (team task manager) की आपकी अपनी copy बनाता है, और आप उसे ZIP के रूप में download करते हैं। Coding की ज़रूरत नहीं।",
   pills: ["🔒 आपके browser में ही बनता है", "कुछ भी upload नहीं होता", "Account नहीं चाहिए", "मुफ़्त", "Command-line tool वाला ही engine"],
@@ -162,7 +177,7 @@ const hi = {
   aiConnect: "Ollama से connect करें",
   aiHelp: "<code>http://localhost:11434</code> पर Ollama नहीं मिला। Ollama शुरू करें और इस page को एक बार allow करें: <code>setx OLLAMA_ORIGINS \"https://olapuwarmanikanth-dev.github.io\"</code>, फिर Ollama restart करें। इसके बिना भी chat काम करता है।",
   get: "<b>आपको क्या मिलता है:</b> आपकी requirements के हिसाब से बदला गया पूरा TaskFlow source code वाला ZIP, और हर बदलाव की list वाली <code>CUSTOMIZATION_REPORT.md</code>। चलाने के लिए: unzip करें, <a href=\"https://www.docker.com/products/docker-desktop/\" target=\"_blank\" rel=\"noopener\">Docker Desktop</a> install करें, और ZIP के README में “Run it” follow करें।",
-  how: "<b>यह कैसे काम करता है:</b> यह page <a href=\"https://github.com/olapuwarmanikanth-dev/privacy-first-project-customizer\" target=\"_blank\" rel=\"noopener\">Privacy-First Project Customizer</a> (Python) को <a href=\"https://pyodide.org\" target=\"_blank\" rel=\"noopener\">Pyodide</a> से आपके browser में ही चलाता है। हर बदलाव एक सटीक, जाँचा हुआ edit है; कुछ फ़िट न हो तो यह रुककर वजह बताता है। अभी सिर्फ़ TaskFlow customize हो सकता है।",
+  how: "<b>यह कैसे काम करता है:</b> यह page <a href=\"https://github.com/olapuwarmanikanth-dev/privacy-first-project-customizer\" target=\"_blank\" rel=\"noopener\">Privacy-First Project Customizer</a> (Python) को <a href=\"https://pyodide.org\" target=\"_blank\" rel=\"noopener\">Pyodide</a> से आपके browser में ही चलाता है। हर बदलाव एक सटीक, जाँचा हुआ edit है; कुछ फ़िट न हो तो यह रुककर वजह बताता है। यहाँ 4 projects customize हो सकते हैं: TaskFlow (नाम, संस्था, colours, roles, stages, fields), और LiDAR Annotation QA, Knowledge Assistant, Workflow Automation (नाम और colour; जिस project में संस्था है उसमें संस्था का नाम भी)।",
   q: {
     app_name: "आपके app का नाम क्या हो? English अक्षरों (A–Z, 0–9) में लिखें। या “नहीं” कहें।",
     company_name: "आपकी company या संस्था का नाम क्या है? English अक्षरों में। यह demo data में इस्तेमाल होता है।",
@@ -207,6 +222,11 @@ const hi = {
 };
 
 const ta = {
+  project: "Project",
+  introOther: "உங்களுக்கு என்ன வேண்டும் என்று chat-இடம் எளிய வார்த்தைகளில் சொல்லுங்கள். அது உங்கள் product பெயர், brand colour உடன் %APP%-இன் உங்கள் சொந்த copy-ஐ உருவாக்கும்; அதை ZIP ஆக download செய்யலாம். Coding தேவையில்லை.",
+  welcomeOther: "வணக்கம்! உங்கள் product பெயர், brand colour உடன் %APP%-இன் உங்கள் சொந்த copy-ஐ உருவாக்குவேன். என் கேள்விகளுக்கு ஒவ்வொன்றாகப் பதில் சொல்லுங்கள்; பெயர்கள் English எழுத்துகளில்.",
+  switched: (n) => `இப்போது ${n}-ஐ customize செய்கிறோம். புதிதாகத் தொடங்கினேன்.`,
+  loadingProject: "%APP% load ஆகிறது…",
   title: "🛠️ TaskFlow-ஐ உங்கள் browser-இலேயே customize செய்யுங்கள்",
   intro: "உங்களுக்கு என்ன வேண்டும் என்று chat-இடம் எளிய வார்த்தைகளில் சொல்லுங்கள். அது உங்கள் பெயர், colours, roles, stages, extra fields உடன் TaskFlow (team task manager)-இன் உங்கள் சொந்த copy-ஐ உருவாக்கும்; அதை ZIP ஆக download செய்யலாம். Coding தேவையில்லை.",
   pills: ["🔒 உங்கள் browser-இலேயே உருவாகிறது", "எதுவும் upload ஆகாது", "Account தேவையில்லை", "இலவசம்", "Command-line tool-இன் அதே engine"],
@@ -230,7 +250,7 @@ const ta = {
   aiConnect: "Ollama உடன் connect செய்",
   aiHelp: "<code>http://localhost:11434</code>-இல் Ollama கிடைக்கவில்லை. Ollama-வைத் தொடங்கி, இந்த page-ஐ ஒருமுறை allow செய்யுங்கள்: <code>setx OLLAMA_ORIGINS \"https://olapuwarmanikanth-dev.github.io\"</code>, பிறகு Ollama-வை restart செய்யுங்கள். அது இல்லாமலும் chat வேலை செய்யும்.",
   get: "<b>உங்களுக்குக் கிடைப்பது:</b> உங்கள் requirements-க்கு ஏற்ப மாற்றப்பட்ட முழு TaskFlow source code உள்ள ZIP, ஒவ்வொரு மாற்றத்தையும் பட்டியலிடும் <code>CUSTOMIZATION_REPORT.md</code>. இயக்க: unzip செய்து, <a href=\"https://www.docker.com/products/docker-desktop/\" target=\"_blank\" rel=\"noopener\">Docker Desktop</a> install செய்து, ZIP-இல் உள்ள README-இல் “Run it”-ஐப் பின்பற்றுங்கள்.",
-  how: "<b>இது எப்படி வேலை செய்கிறது:</b> இந்த page <a href=\"https://github.com/olapuwarmanikanth-dev/privacy-first-project-customizer\" target=\"_blank\" rel=\"noopener\">Privacy-First Project Customizer</a> (Python)-ஐ <a href=\"https://pyodide.org\" target=\"_blank\" rel=\"noopener\">Pyodide</a> மூலம் உங்கள் browser-இலேயே இயக்குகிறது. ஒவ்வொரு மாற்றமும் சரிபார்க்கப்பட்ட துல்லியமான edit; ஏதாவது பொருந்தவில்லை என்றால் நின்று காரணம் சொல்லும். தற்போது TaskFlow மட்டுமே customize செய்ய முடியும்.",
+  how: "<b>இது எப்படி வேலை செய்கிறது:</b> இந்த page <a href=\"https://github.com/olapuwarmanikanth-dev/privacy-first-project-customizer\" target=\"_blank\" rel=\"noopener\">Privacy-First Project Customizer</a> (Python)-ஐ <a href=\"https://pyodide.org\" target=\"_blank\" rel=\"noopener\">Pyodide</a> மூலம் உங்கள் browser-இலேயே இயக்குகிறது. ஒவ்வொரு மாற்றமும் சரிபார்க்கப்பட்ட துல்லியமான edit; ஏதாவது பொருந்தவில்லை என்றால் நின்று காரணம் சொல்லும். இங்கே 4 projects-ஐ customize செய்யலாம்: TaskFlow (பெயர், நிறுவனம், colours, roles, stages, fields), LiDAR Annotation QA, Knowledge Assistant, Workflow Automation (பெயர், colour; project-இல் நிறுவனம் இருந்தால் அதன் பெயரும்).",
   q: {
     app_name: "உங்கள் app-க்கு என்ன பெயர்? English எழுத்துகளில் (A–Z, 0–9) type செய்யுங்கள். அல்லது “வேண்டாம்” என்று சொல்லுங்கள்.",
     company_name: "உங்கள் company அல்லது நிறுவனத்தின் பெயர் என்ன? English எழுத்துகளில். இது demo data-வில் பயன்படும்.",
@@ -275,6 +295,11 @@ const ta = {
 };
 
 const kn = {
+  project: "Project",
+  introOther: "ನಿಮಗೆ ಏನು ಬೇಕು ಎಂದು chat ಗೆ ಸರಳ ಮಾತುಗಳಲ್ಲಿ ಹೇಳಿ. ಅದು ನಿಮ್ಮ product ಹೆಸರು, brand colour ಜೊತೆ %APP% ನ ನಿಮ್ಮ ಸ್ವಂತ copy ತಯಾರಿಸುತ್ತದೆ; ಅದನ್ನು ZIP ಆಗಿ download ಮಾಡಬಹುದು. Coding ಬೇಕಿಲ್ಲ.",
+  welcomeOther: "ನಮಸ್ಕಾರ! ನಿಮ್ಮ product ಹೆಸರು, brand colour ಜೊತೆ %APP% ನ ನಿಮ್ಮ ಸ್ವಂತ copy ತಯಾರಿಸುತ್ತೇನೆ. ನನ್ನ ಪ್ರಶ್ನೆಗಳಿಗೆ ಒಂದೊಂದಾಗಿ ಉತ್ತರಿಸಿ; ಹೆಸರುಗಳು English ಅಕ್ಷರಗಳಲ್ಲಿ.",
+  switched: (n) => `ಈಗ ${n} customize ಮಾಡುತ್ತಿದ್ದೇವೆ. ಹೊಸದಾಗಿ ಆರಂಭಿಸಿದೆ.`,
+  loadingProject: "%APP% load ಆಗುತ್ತಿದೆ…",
   title: "🛠️ TaskFlow ಅನ್ನು ನಿಮ್ಮ browser ನಲ್ಲೇ customize ಮಾಡಿ",
   intro: "ನಿಮಗೆ ಏನು ಬೇಕು ಎಂದು chat ಗೆ ಸರಳ ಮಾತುಗಳಲ್ಲಿ ಹೇಳಿ. ಅದು ನಿಮ್ಮ ಹೆಸರು, colours, roles, stages, extra fields ಜೊತೆ TaskFlow (team task manager) ನ ನಿಮ್ಮ ಸ್ವಂತ copy ತಯಾರಿಸುತ್ತದೆ; ಅದನ್ನು ZIP ಆಗಿ download ಮಾಡಬಹುದು. Coding ಬೇಕಿಲ್ಲ.",
   pills: ["🔒 ನಿಮ್ಮ browser ನಲ್ಲೇ ತಯಾರಾಗುತ್ತದೆ", "ಏನೂ upload ಆಗುವುದಿಲ್ಲ", "Account ಬೇಕಿಲ್ಲ", "ಉಚಿತ", "Command-line tool ನ ಅದೇ engine"],
@@ -298,7 +323,7 @@ const kn = {
   aiConnect: "Ollama ಗೆ connect ಮಾಡಿ",
   aiHelp: "<code>http://localhost:11434</code> ನಲ್ಲಿ Ollama ಸಿಗಲಿಲ್ಲ. Ollama ಆರಂಭಿಸಿ, ಈ page ಅನ್ನು ಒಮ್ಮೆ allow ಮಾಡಿ: <code>setx OLLAMA_ORIGINS \"https://olapuwarmanikanth-dev.github.io\"</code>, ನಂತರ Ollama restart ಮಾಡಿ. ಅದು ಇಲ್ಲದೆಯೂ chat ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
   get: "<b>ನಿಮಗೆ ಸಿಗುವುದು:</b> ನಿಮ್ಮ requirements ಗೆ ತಕ್ಕಂತೆ ಬದಲಿಸಿದ ಪೂರ್ಣ TaskFlow source code ಇರುವ ZIP, ಪ್ರತಿ ಬದಲಾವಣೆಯ ಪಟ್ಟಿ ಇರುವ <code>CUSTOMIZATION_REPORT.md</code>. ಚಲಾಯಿಸಲು: unzip ಮಾಡಿ, <a href=\"https://www.docker.com/products/docker-desktop/\" target=\"_blank\" rel=\"noopener\">Docker Desktop</a> install ಮಾಡಿ, ZIP ನ README ನಲ್ಲಿ “Run it” ಅನುಸರಿಸಿ.",
-  how: "<b>ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ:</b> ಈ page <a href=\"https://github.com/olapuwarmanikanth-dev/privacy-first-project-customizer\" target=\"_blank\" rel=\"noopener\">Privacy-First Project Customizer</a> (Python) ಅನ್ನು <a href=\"https://pyodide.org\" target=\"_blank\" rel=\"noopener\">Pyodide</a> ಮೂಲಕ ನಿಮ್ಮ browser ನಲ್ಲೇ ಚಲಾಯಿಸುತ್ತದೆ. ಪ್ರತಿ ಬದಲಾವಣೆಯೂ ಪರಿಶೀಲಿಸಿದ ನಿಖರ edit; ಏನಾದರೂ ಹೊಂದದಿದ್ದರೆ ನಿಂತು ಕಾರಣ ಹೇಳುತ್ತದೆ. ಸದ್ಯಕ್ಕೆ TaskFlow ಮಾತ್ರ customize ಮಾಡಬಹುದು.",
+  how: "<b>ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ:</b> ಈ page <a href=\"https://github.com/olapuwarmanikanth-dev/privacy-first-project-customizer\" target=\"_blank\" rel=\"noopener\">Privacy-First Project Customizer</a> (Python) ಅನ್ನು <a href=\"https://pyodide.org\" target=\"_blank\" rel=\"noopener\">Pyodide</a> ಮೂಲಕ ನಿಮ್ಮ browser ನಲ್ಲೇ ಚಲಾಯಿಸುತ್ತದೆ. ಪ್ರತಿ ಬದಲಾವಣೆಯೂ ಪರಿಶೀಲಿಸಿದ ನಿಖರ edit; ಏನಾದರೂ ಹೊಂದದಿದ್ದರೆ ನಿಂತು ಕಾರಣ ಹೇಳುತ್ತದೆ. ಇಲ್ಲಿ 4 projects customize ಮಾಡಬಹುದು: TaskFlow (ಹೆಸರು, ಸಂಸ್ಥೆ, colours, roles, stages, fields), LiDAR Annotation QA, Knowledge Assistant, Workflow Automation (ಹೆಸರು, colour; project ನಲ್ಲಿ ಸಂಸ್ಥೆ ಇದ್ದರೆ ಅದರ ಹೆಸರೂ).",
   q: {
     app_name: "ನಿಮ್ಮ app ಗೆ ಯಾವ ಹೆಸರು? English ಅಕ್ಷರಗಳಲ್ಲಿ (A–Z, 0–9) type ಮಾಡಿ. ಅಥವಾ “ಬೇಡ” ಎನ್ನಿ.",
     company_name: "ನಿಮ್ಮ company ಅಥವಾ ಸಂಸ್ಥೆಯ ಹೆಸರೇನು? English ಅಕ್ಷರಗಳಲ್ಲಿ. ಇದು demo data ದಲ್ಲಿ ಬಳಕೆಯಾಗುತ್ತದೆ.",

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Customize TaskFlow in your browser – Privacy-First Project Customizer</title>
-<meta name="description" content="Tell the chat what you need and download your own customized copy of TaskFlow. Built inside your browser; nothing is uploaded.">
+<title>Customize a project in your browser – Privacy-First Project Customizer</title>
+<meta name="description" content="Tell the chat what you need and download your own customized copy of an open-source project. Built inside your browser; nothing is uploaded.">
 <style>
   :root { --bg: #0b1222; --panel: #111c33; --card: #17233f; --text: #e8eefc; --muted: #9fb0d0; --accent: #4f8cff; --accent2: #22c3a6; --warn: #ffb547; --bad: #ff7b7b; --line: #2a3a60; }
   * { box-sizing: border-box; }
@@ -59,8 +59,10 @@
 <body>
 <header>
   <div class="top"><h1 id="t-title">🛠️ Customize TaskFlow in your browser</h1>
-    <label style="margin:0;display:flex;gap:6px;align-items:center"><span id="t-lang">🌐 Language</span><select id="lang"></select></label></div>
-  <p><span id="t-intro">Tell the chat what you need, in plain words.</span> <a href="https://github.com/olapuwarmanikanth-dev/ai-project-management-saas" target="_blank" rel="noopener">TaskFlow on GitHub</a></p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <label style="margin:0;display:flex;gap:6px;align-items:center"><span id="t-project">📦 Project</span><select id="project"></select></label>
+      <label style="margin:0;display:flex;gap:6px;align-items:center"><span id="t-lang">🌐 Language</span><select id="lang"></select></label></div></div>
+  <p><span id="t-intro">Tell the chat what you need, in plain words.</span> <a id="repo-link" href="https://github.com/olapuwarmanikanth-dev/ai-project-management-saas" target="_blank" rel="noopener">GitHub</a></p>
   <div class="privacy" id="t-pills"></div>
 </header>
 <main>
@@ -76,12 +78,12 @@
     <h2 id="t-side">Your requirements</h2>
     <p class="hint" id="t-hint"></p>
     <label for="f-app" id="t-app">App name</label><input id="f-app" maxlength="40" placeholder="TaskFlow">
-    <label for="f-company" id="t-company">Company / organisation</label><input id="f-company" maxlength="80" placeholder="Acme">
+    <div id="company-box"><label for="f-company" id="t-company">Company / organisation</label><input id="f-company" maxlength="80" placeholder="Acme"></div>
     <label for="f-colour" id="t-colour">Brand colour</label>
     <div class="colour"><span class="swatch" id="sw1" title="Light mode"></span><span class="swatch" id="sw2" title="Dark mode"></span><input id="f-colour" placeholder="e.g. green or #0b6e4f"></div>
-    <fieldset><legend id="t-roles">Role names</legend><div class="grid2" id="roles"></div></fieldset>
-    <fieldset><legend id="t-stages">Stage names</legend><div class="grid2" id="statuses"></div></fieldset>
-    <fieldset><legend id="t-fields">Extra task fields</legend><div id="fields"></div><button type="button" id="add-field">+ Add a field</button></fieldset>
+    <fieldset class="tf-only"><legend id="t-roles">Role names</legend><div class="grid2" id="roles"></div></fieldset>
+    <fieldset class="tf-only"><legend id="t-stages">Stage names</legend><div class="grid2" id="statuses"></div></fieldset>
+    <fieldset class="tf-only"><legend id="t-fields">Extra task fields</legend><div id="fields"></div><button type="button" id="add-field">+ Add a field</button></fieldset>
     <div class="actions">
       <button type="button" id="check">1. Check my plan</button>
       <button type="button" id="build" class="primary" disabled>2. Download my copy (ZIP)</button>
@@ -107,7 +109,29 @@ import * as C from "./chat.js";
 import { LANGS, TEXT } from "./i18n.js";
 
 const $ = (id) => document.getElementById(id);
-const state = { app_name: "", company_name: "", colour: "", accent: "", accent_dark: "", roles: {}, statuses: {}, task_fields: [] };
+const EMPTY = () => ({ app_name: "", company_name: "", colour: "", accent: "", accent_dark: "", roles: {}, statuses: {}, task_fields: [] });
+const state = EMPTY();
+
+// ---- projects: each one is a template the customizer engine supports ------------------------------
+const PROJECTS = {
+  taskflow: { name: "TaskFlow", repo: "ai-project-management-saas", slots: C.SLOTS },
+  "lidar-qa": { name: "LiDAR Annotation QA", repo: "lidar-annotation-qa-platform", slots: ["app_name", "colour"] },
+  "rag-kb": { name: "Knowledge Assistant", repo: "enterprise-rag-knowledge-platform", slots: ["app_name", "company_name", "colour"] },
+  workflow: { name: "Workflow Automation", repo: "agentic-business-workflow-automation", slots: ["app_name", "company_name", "colour"] },
+};
+let project = PROJECTS[new URLSearchParams(location.search).get("project")] ? new URLSearchParams(location.search).get("project") : "taskflow";
+const P = () => PROJECTS[project];
+const can = (slot) => P().slots.includes(slot);
+const app = (t) => t.replaceAll("%APP%", P().name).replaceAll("TaskFlow", P().name);
+/** Drop anything the chosen project cannot change (the engine would refuse it anyway). */
+function allowed(update) {
+  const u = { ...update };
+  if (!can("company_name")) delete u.company_name;
+  if (!can("roles")) { delete u.roles; delete u._extraRoles; }
+  if (!can("statuses")) { delete u.statuses; delete u._extraStatuses; }
+  if (!can("task_fields")) delete u.task_fields;
+  return u;
+}
 const asked = new Set();
 let asking = null, runner = null, py = null, usedAI = false, ai = null, lastCheckedJson = null;
 
@@ -120,13 +144,19 @@ const pickLang = () => {
 let lang = pickLang(), T = TEXT[lang];
 function applyStatic() {
   document.documentElement.lang = lang;
-  for (const k of ["title", "send", "side", "hint", "app", "company", "colour", "roles", "stages", "fields"]) $("t-" + k).textContent = T[k];
-  $("t-intro").textContent = T.intro; $("t-lang").textContent = "🌐 " + T.lang;
+  for (const k of ["send", "side", "hint", "app", "company", "colour", "roles", "stages", "fields"]) $("t-" + k).textContent = T[k];
+  const tf = project === "taskflow";
+  $("t-title").textContent = app(T.title); $("t-intro").textContent = tf ? T.intro : app(T.introOther);
+  $("t-lang").textContent = "🌐 " + T.lang; $("t-project").textContent = "📦 " + T.project;
+  $("repo-link").href = "https://github.com/olapuwarmanikanth-dev/" + P().repo; $("repo-link").textContent = P().name + " on GitHub";
+  $("f-app").placeholder = P().name;
+  $("company-box").hidden = !can("company_name");
+  document.querySelectorAll(".tf-only").forEach((el) => { el.hidden = !tf; });
   $("t-pills").innerHTML = ""; for (const p of T.pills) $("t-pills").appendChild(Object.assign(document.createElement("span"), { className: "pill", textContent: p }));
   $("say").placeholder = T.placeholder; $("f-colour").placeholder = T.colourPh; $("add-field").textContent = T.addField;
   $("check").textContent = T.check; $("build").textContent = T.build; $("ai-connect").textContent = T.aiConnect;
   // These four hold fixed markup from i18n.js (links and code), never user input.
-  $("t-ai").innerHTML = T.aiBlurb; $("ai-help").innerHTML = T.aiHelp; $("t-get").innerHTML = T.get; $("t-how").innerHTML = T.how;
+  $("t-ai").innerHTML = T.aiBlurb; $("ai-help").innerHTML = T.aiHelp; $("t-get").innerHTML = app(T.get); $("t-how").innerHTML = T.how;
 }
 for (const [k, v] of Object.entries(LANGS)) $("lang").add(new Option(v, k, false, k === lang));
 $("lang").onchange = () => {
@@ -148,7 +178,7 @@ function say(text, who = "bot", example) {
   $("log").appendChild(d); $("log").scrollTop = $("log").scrollHeight;
 }
 function nextQuestion() {
-  asking = C.SLOTS.find((s) => !asked.has(s) && !filled[s]()) || null;
+  asking = C.SLOTS.find((s) => can(s) && !asked.has(s) && !filled[s]()) || null;
   if (asking) { asked.add(asking); say(T.q[asking]); }
   else say(T.allDone);
 }
@@ -179,11 +209,12 @@ async function onMessage(text) {
     catch { say(T.aiFailed); }
   }
   if (res.skipped) { say(T.skipped); return nextQuestion(); }
+  res = { ...res, update: allowed(res.update || {}) };
   const parts = describe(res.update);
   if (!parts.length) {
     if ((asking === "app_name" || asking === "company_name") && C.hasNonLatin(text)) say(T.nameAscii);
     else if (asking) say(T.notUnderstoodSlot);
-    else say(T.notUnderstood, "bot", "Name it ShopTrack for Sri Ram Traders, blue colour");
+    else say(T.notUnderstood, "bot", can("company_name") ? "Name it ShopTrack for Sri Ram Traders, blue colour" : "Name it ShopTrack, blue colour");
     return;
   }
   merge(res.update);
@@ -247,27 +278,38 @@ function invalidate() { $("build").disabled = true; $("plan").hidden = true; $("
 async function loadEngine() {
   const { loadPyodide } = await import("./pyodide/pyodide.mjs");
   py = await loadPyodide({ indexURL: new URL("./pyodide/", location.href).href });
-  const [eng, runnerSrc, tpl] = await Promise.all([
-    fetch("bundle/engine.json").then((r) => r.json()), fetch("runner.py").then((r) => r.text()), fetch("bundle/taskflow.json").then((r) => r.json())]);
+  const [eng, runnerSrc] = await Promise.all([fetch("bundle/engine.json").then((r) => r.json()), fetch("runner.py").then((r) => r.text())]);
   for (const [rel, text] of Object.entries(eng.files)) { py.FS.mkdirTree("/eng/" + rel.split("/").slice(0, -1).join("/")); py.FS.writeFile("/eng/" + rel, text); }
   py.FS.writeFile("/eng/runner.py", runnerSrc);
-  const bin = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-  for (const [rel, f] of Object.entries(tpl.files)) {
-    const p = "/template/taskflow/" + rel; py.FS.mkdirTree(p.split("/").slice(0, -1).join("/"));
-    py.FS.writeFile(p, f.t !== undefined ? new TextEncoder().encode(f.t) : bin(f.b));
-  }
   py.runPython("import sys; sys.path.insert(0, '/eng')");
   runner = py.pyimport("runner");
-  runner.load_template(JSON.stringify({ commit: tpl.commit, excluded: tpl.excluded, repository: tpl.repository,
-    executable: Object.keys(tpl.files).filter((k) => tpl.files[k].x) }));
-  setStatus(T.engineReady(eng.commit.slice(0, 7), tpl.commit.slice(0, 7)));
+  return eng.commit;
+}
+const loaded = {};
+/** Fetch the chosen project's files once, write them to /template/<id> and select it. */
+async function useTemplate(id) {
+  const engineCommit = await engineReady;
+  if (!loaded[id]) {
+    const tpl = await fetch(`bundle/${id}.json`).then((r) => r.json());
+    const bin = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    for (const [rel, f] of Object.entries(tpl.files)) {
+      const p = `/template/${id}/` + rel; py.FS.mkdirTree(p.split("/").slice(0, -1).join("/"));
+      py.FS.writeFile(p, f.t !== undefined ? new TextEncoder().encode(f.t) : bin(f.b));
+    }
+    loaded[id] = { template: id, commit: tpl.commit, excluded: tpl.excluded, repository: tpl.repository,
+      executable: Object.keys(tpl.files).filter((k) => tpl.files[k].x) };
+  }
+  if (id !== project) return;  // the visitor switched again while this was loading
+  runner.load_template(JSON.stringify(loaded[id]));
+  setStatus(app(T.engineReady(engineCommit.slice(0, 7), loaded[id].commit.slice(0, 7))));
 }
 setStatus(T.loading);
 const engineReady = loadEngine().catch((e) => { setStatus(T.engineFail + e.message); throw e; });
+let templateReady = useTemplate(project);
 
 $("check").onclick = async () => {
-  setStatus(T.checking); await engineReady;
-  const reqJson = JSON.stringify(C.toRequirements(state));
+  setStatus(T.checking); await templateReady;
+  const reqJson = JSON.stringify({ ...C.toRequirements(allowed(state)), template: project });
   const res = JSON.parse(runner.check(reqJson));
   const probs = $("problems"), plan = $("plan");
   if (!res.ok) {
@@ -285,9 +327,9 @@ $("check").onclick = async () => {
 };
 $("build").onclick = async () => {
   if (!lastCheckedJson) return;
-  setStatus(T.building); await engineReady;
+  setStatus(T.building); await templateReady;
   const bytes = runner.build(lastCheckedJson, usedAI).toJs();
-  const name = (JSON.parse(lastCheckedJson).app_name || "taskflow-custom").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-app";
+  const name = (JSON.parse(lastCheckedJson).app_name || `${project}-custom`).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-app";
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([bytes], { type: "application/zip" })), download: `${name}.zip` });
   document.body.appendChild(a); a.click(); a.remove();
   setStatus(T.downloaded(name, (bytes.length / 1e6).toFixed(1)));
@@ -349,9 +391,23 @@ $("ai-connect").onclick = async () => {
   } catch { ai = null; $("ai-state").textContent = ""; $("ai-help").hidden = false; }
 };
 
+function greet() {
+  if (project === "taskflow") say(T.welcome, "bot", T.welcomeEx || undefined);
+  else say(app(T.welcomeOther), "bot", lang === "en" ? (can("company_name") ? "Name it Field Desk for Sri Ram Traders, green colour" : "Name it Field Desk, green colour") : undefined);
+  say(T.welcome2);
+}
+for (const [k, v] of Object.entries(PROJECTS)) $("project").add(new Option(v.name, k, false, k === project));
+$("project").onchange = () => {
+  project = $("project").value;
+  Object.assign(state, EMPTY()); asked.clear(); asking = null; usedAI = false;
+  const u = new URL(location.href); u.searchParams.set("project", project); history.replaceState(null, "", u);
+  applyStatic(); render(); invalidate(); $("log").innerHTML = "";
+  setStatus(app(T.loadingProject));
+  templateReady = useTemplate(project).catch((e) => { setStatus(T.engineFail + e.message); throw e; });
+  say(T.switched(P().name)); greet(); nextQuestion();
+};
 applyStatic(); render();
-say(T.welcome, "bot", T.welcomeEx || undefined);
-say(T.welcome2);
+greet();
 nextQuestion();
 </script>
 </body>

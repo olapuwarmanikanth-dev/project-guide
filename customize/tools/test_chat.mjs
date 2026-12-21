@@ -33,4 +33,17 @@ assert.equal(C.mentionsWords("record the patient phone number", "Patient Phone N
 // Field keys are valid and never reserved.
 assert.equal(C.keyFor("Status"), "custom_status");
 assert.match(C.keyFor("2nd contact"), /^[a-z][a-z0-9_]*$/);
+// A name that contains a keyword ("Field", "Colour") is still a name.
+assert.deepEqual(C.understand("Field Desk", "app_name").update, { app_name: "Field Desk" });
+assert.deepEqual(C.understand("Colour Studio", "app_name").update, { app_name: "Colour Studio" });
+assert.equal(C.understand("Name it Field Desk, green colour", null).update.task_fields, undefined);
+assert.equal(C.understand("Name it Field Desk, green colour", null).update.app_name, "Field Desk");
+// Other languages: skip words, colour names, "and", and labels in their own script.
+assert.equal(C.SKIP.test("వద్దు"), true);
+assert.equal(C.SKIP.test("नहीं"), true);
+assert.equal(C.parseColour("నీలం").name, "blue");
+assert.equal(C.parseColour("ಹಸಿರು").name, "green");
+assert.deepEqual(C.splitList("పని మరియు రివ్యూ, పూర్తి"), ["పని", "రివ్యూ", "పూర్తి"]);
+assert.equal(C.understand("యజమాని, మేనేజర్, సిబ్బంది, అతిథి", "roles").update.roles.owner, "యజమాని");
+assert.equal(C.mentions("పేరు రామ్ ట్రేడర్స్", "రామ్"), true);
 console.log("chat rules: all checks passed");
