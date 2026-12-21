@@ -77,6 +77,17 @@
   .term div { white-space: pre-wrap; word-break: break-all; min-height: 1.4em; }
   .term .cmt { color: #6f86b3; }
   .term .caret::after { content: "▋"; animation: blink 1s steps(1) infinite; color: var(--accent2); }
+  .walk { list-style: none; margin: 0; padding: 0; width: 80%; display: flex; flex-direction: column; gap: 1vw; }
+  .walk li { display: flex; align-items: center; gap: 1em; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .9vw 1.4vw;
+             font-size: clamp(.72rem, 1.6vw, 1.05rem); opacity: 0; animation: rise .5s both; transition: border-color .3s, box-shadow .3s; }
+  .walk li span { flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; display: grid; place-items: center; background: var(--accent); font-weight: 700; }
+  .walk li.lit { border-color: var(--accent2); box-shadow: 0 0 18px rgba(34,195,166,.35); }
+  .walk li.lit span { background: var(--accent2); color: #062a24; }
+  .custom { width: 88%; display: flex; flex-direction: column; gap: .9vw; }
+  .crow { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1vw; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+          padding: .9vw 1.4vw; font-size: clamp(.68rem, 1.5vw, 1rem); opacity: 0; animation: rise .5s both; }
+  .crow code { font-family: Consolas, "Cascadia Mono", monospace; color: #9fe8d8; background: #0a1326; border-radius: 8px; padding: .3em .6em; word-break: break-word; }
+  @media (max-width: 700px) { .walk, .custom { width: 100%; } .crow { grid-template-columns: 1fr; } }
   @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
   @keyframes rise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
   @keyframes pop { from { opacity: 0; transform: scale(.6) } to { opacity: 1; transform: none } }
@@ -157,7 +168,14 @@ const UI = {
           flow: L("How it works", "ఎలా పనిచేస్తుంది", "कैसे काम करता है", "எப்படி வேலை செய்கிறது", "ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ"),
           features: same("Features"),
           browser: L("Try it", "Try చేయండి", "आज़माएँ", "முயற்சி செய்யுங்கள்", "ಪ್ರಯತ್ನಿಸಿ"),
+          walk: L("Step by step", "Step by step ఎలా చూడాలి", "Step by step कैसे देखें", "படிப்படியாக எப்படி பார்ப்பது", "ಹಂತ ಹಂತವಾಗಿ ಹೇಗೆ ನೋಡುವುದು"),
+          custom: L("Fit it to your requirements", "మీ requirements కి తగ్గట్టు", "अपनी ज़रूरत के हिसाब से", "உங்கள் தேவைக்கு ஏற்ப", "ನಿಮ್ಮ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ"),
           terminal: L("Get your own copy", "మీ సొంత copy", "अपनी copy लें", "உங்கள் சொந்த copy", "ನಿಮ್ಮ ಸ್ವಂತ copy") },
+  oneSub: L("How this project works, how to explore it step by step, how to fit it to your requirements, and how to get your own copy. Choose your language in the player.",
+            "ఈ project ఎలా పనిచేస్తుంది, step by step ఎలా చూడాలి, మీ requirements కి తగ్గట్టు ఎలా మార్చుకోవాలి, మీ సొంత copy ఎలా తీసుకోవాలి. Player లో మీ భాష ఎంచుకోండి.",
+            "यह project कैसे काम करता है, step by step कैसे देखें, अपनी ज़रूरत के हिसाब से कैसे बदलें, और अपनी copy कैसे लें। Player में अपनी भाषा चुनें।",
+            "இந்த project எப்படி வேலை செய்கிறது, படிப்படியாக எப்படி பார்ப்பது, உங்கள் தேவைக்கு ஏற்ப எப்படி மாற்றுவது, உங்கள் சொந்த copy எப்படி பெறுவது. Player-இல் உங்கள் மொழியைத் தேர்ந்தெடுங்கள்.",
+            "ಈ project ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಹಂತ ಹಂತವಾಗಿ ಹೇಗೆ ನೋಡುವುದು, ನಿಮ್ಮ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ಹೇಗೆ ಬದಲಿಸುವುದು, ನಿಮ್ಮ ಸ್ವಂತ copy ಹೇಗೆ ಪಡೆಯುವುದು. Player ನಲ್ಲಿ ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ."),
   foot: L("Created and maintained by Manikanth Olapuwar, built with AI-assisted development (Claude Code). All project data is synthetic. Free-plan demos can take up to a minute to wake up.",
           "Manikanth Olapuwar తయారు చేసి maintain చేస్తున్నారు; AI-assisted development (Claude Code) తో build చేశారు. Projects లోని data అంతా synthetic. Free-plan demos మేల్కొనడానికి ఒక నిమిషం పట్టవచ్చు.",
           "Manikanth Olapuwar ने बनाया और maintain करते हैं; AI-assisted development (Claude Code) से build किया। Projects का सारा data synthetic है। Free-plan demos को जागने में एक मिनट लग सकता है।",
@@ -530,21 +548,183 @@ const CH = [
    ] },
 ];
 
-// ---- one continuous timeline ------------------------------------------------------------------
+// ---- per-project "step by step" and "fit it to your requirements" scenes -----------------------
+const OPEN = (host) => L(`Open ${host} (the first load can take a minute)`, `${host} ఓపెన్ చేయండి (మొదటిసారి ఒక నిమిషం పట్టవచ్చు)`,
+  `${host} खोलें (पहली बार एक मिनट लग सकता है)`, `${host} திறக்கவும் (முதல் முறை ஒரு நிமிடம் ஆகலாம்)`, `${host} ತೆರೆಯಿರಿ (ಮೊದಲ ಬಾರಿ ಒಂದು ನಿಮಿಷ ಬೇಕಾಗಬಹುದು)`);
+const GUEST = L("Press “Explore as a guest (read-only)”", "“Explore as a guest (read-only)” నొక్కండి", "“Explore as a guest (read-only)” दबाएँ",
+  "“Explore as a guest (read-only)” அழுத்துங்கள்", "“Explore as a guest (read-only)” ಒತ್ತಿ");
+const WALK_GUEST = L("Follow these steps on the live demo. As a guest you can open every page, but nothing can be changed.",
+  "Live demo లో ఈ steps follow చేయండి. Guest గా ప్రతి page చూడొచ్చు, కానీ ఏదీ మార్చలేరు.",
+  "Live demo पर ये steps follow करें। Guest के रूप में हर page देख सकते हैं, पर कुछ बदल नहीं सकते।",
+  "Live demo-வில் இந்த steps-ஐப் பின்பற்றுங்கள். Guest ஆக ஒவ்வொரு page-ஐயும் பார்க்கலாம், ஆனால் எதையும் மாற்ற முடியாது.",
+  "Live demo ನಲ್ಲಿ ಈ steps ಅನುಸರಿಸಿ. Guest ಆಗಿ ಪ್ರತಿ page ನೋಡಬಹುದು, ಆದರೆ ಏನನ್ನೂ ಬದಲಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.");
+const WALK_OPEN = L("Follow these steps on the live demo. No sign-in is needed.", "Live demo లో ఈ steps follow చేయండి. Sign-in అవసరం లేదు.",
+  "Live demo पर ये steps follow करें। Sign-in की ज़रूरत नहीं।", "Live demo-வில் இந்த steps-ஐப் பின்பற்றுங்கள். Sign-in தேவையில்லை.",
+  "Live demo ನಲ್ಲಿ ಈ steps ಅನುಸರಿಸಿ. Sign-in ಬೇಕಿಲ್ಲ.");
+const WALK_LOCAL = L("Follow these steps on your own copy (see the last scene for the commands).",
+  "మీ సొంత copy లో ఈ steps follow చేయండి (commands చివరి scene లో ఉన్నాయి).",
+  "अपनी copy पर ये steps follow करें (commands आख़िरी scene में हैं)।",
+  "உங்கள் சொந்த copy-இல் இந்த steps-ஐப் பின்பற்றுங்கள் (commands கடைசி காட்சியில் உள்ளன).",
+  "ನಿಮ್ಮ ಸ್ವಂತ copy ಯಲ್ಲಿ ಈ steps ಅನುಸರಿಸಿ (commands ಕೊನೆಯ ದೃಶ್ಯದಲ್ಲಿ ಇವೆ).");
+const CUSTOM_CAP = L("To fit your requirements, change these settings and data. Each row shows what you can change and where. No code changes are needed.",
+  "మీ requirements కి తగ్గట్టు ఈ settings, data మార్చుకోండి. ప్రతి line లో ఏం మార్చొచ్చు, ఎక్కడ మార్చాలో ఉంది. Code మార్చాల్సిన అవసరం లేదు.",
+  "अपनी ज़रूरत के हिसाब से ये settings और data बदलें। हर line बताती है कि क्या और कहाँ बदलना है। Code बदलने की ज़रूरत नहीं।",
+  "உங்கள் தேவைக்கு ஏற்ப இந்த settings, data-வை மாற்றுங்கள். ஒவ்வொரு வரியும் என்ன, எங்கே மாற்றுவது என்று காட்டுகிறது. Code மாற்றத் தேவையில்லை.",
+  "ನಿಮ್ಮ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ಈ settings, data ಬದಲಿಸಿ. ಪ್ರತಿ ಸಾಲು ಏನು, ಎಲ್ಲಿ ಬದಲಿಸಬೇಕು ಎಂದು ತೋರಿಸುತ್ತದೆ. Code ಬದಲಿಸುವ ಅಗತ್ಯವಿಲ್ಲ.");
+const OWN_DATA = L("Your own data", "మీ సొంత data", "आपका अपना data", "உங்கள் சொந்த data", "ನಿಮ್ಮ ಸ್ವಂತ data");
+const AI_SWITCH = L("AI: off / mock, or Claude", "AI: off / mock, లేదా Claude", "AI: off / mock, या Claude", "AI: off / mock, அல்லது Claude", "AI: off / mock, ಅಥವಾ Claude");
+const ROWS = (...r) => r.map(([what, where]) => ({ what, where }));
+
+const EXTRA = {
+  lidar: {
+    walk: { cap: WALK_GUEST, steps: [OPEN("lidar-qa-web.onrender.com"), GUEST,
+      L("Dashboard: overview of the demo dataset and QA results", "Dashboard: demo dataset, QA results overview", "Dashboard: demo dataset और QA results का overview", "Dashboard: demo dataset, QA results பற்றிய overview", "Dashboard: demo dataset, QA results ನ overview"),
+      L("Findings: open a finding, then jump to its box in the 3D Viewer", "Findings: ఒక finding ఓపెన్ చేసి, 3D Viewer లో దాని box కి వెళ్ళండి", "Findings: एक finding खोलें, फिर 3D Viewer में उसके box पर जाएँ", "Findings: ஒரு finding-ஐத் திறந்து, 3D Viewer-இல் அதன் box-க்குச் செல்லுங்கள்", "Findings: ಒಂದು finding ತೆರೆದು, 3D Viewer ನಲ್ಲಿ ಅದರ box ಗೆ ಹೋಗಿ"),
+      L("Rule sets, SOP & calibration: the rules and their limits", "Rule sets, SOP & calibration: rules, వాటి limits", "Rule sets, SOP & calibration: rules और उनकी limits", "Rule sets, SOP & calibration: rules, அவற்றின் limits", "Rule sets, SOP & calibration: rules, ಅವುಗಳ limits")] },
+    custom: { cap: CUSTOM_CAP, rows: ROWS(
+      [L("Your own annotation files", "మీ సొంత annotation files", "आपकी अपनी annotation files", "உங்கள் சொந்த annotation files", "ನಿಮ್ಮ ಸ್ವಂತ annotation files"), "Datasets → import JSON / CSV"],
+      [L("Your classes, thresholds, severities", "మీ classes, thresholds, severities", "आपकी classes, thresholds, severities", "உங்கள் classes, thresholds, severities", "ನಿಮ್ಮ classes, thresholds, severities"), "Rule sets (admin) → new version"],
+      [AI_SWITCH, ".env → AI_PROVIDER"],
+      [L("Upload size limit", "Upload size limit", "Upload size limit", "Upload size வரம்பு", "Upload size ಮಿತಿ"), ".env → MAX_UPLOAD_MB"]) },
+  },
+  customizer: {
+    walk: { cap: L("Follow these steps on GitHub to see what the tool does and the proof that it works.", "Tool ఏం చేస్తుందో, అది పనిచేస్తుందనే proof చూడడానికి GitHub లో ఈ steps follow చేయండి.",
+                   "Tool क्या करता है और उसके काम करने का proof देखने के लिए GitHub पर ये steps follow करें।", "Tool என்ன செய்கிறது, அது வேலை செய்கிறது என்பதற்கான proof பார்க்க GitHub-இல் இந்த steps-ஐப் பின்பற்றுங்கள்.",
+                   "Tool ಏನು ಮಾಡುತ್ತದೆ ಮತ್ತು ಅದು ಕೆಲಸ ಮಾಡುವ proof ನೋಡಲು GitHub ನಲ್ಲಿ ಈ steps ಅನುಸರಿಸಿ."), steps: [
+      L("Open the GitHub page", "GitHub page ఓపెన్ చేయండి", "GitHub page खोलें", "GitHub page-ஐத் திறக்கவும்", "GitHub page ತೆರೆಯಿರಿ"),
+      L("README → “What you can customize”", "README → “What you can customize” చదవండి", "README → “What you can customize” पढ़ें", "README → “What you can customize” படியுங்கள்", "README → “What you can customize” ಓದಿ"),
+      L("Open examples/requirements.example.toml", "examples/requirements.example.toml ఓపెన్ చేయండి", "examples/requirements.example.toml खोलें", "examples/requirements.example.toml திறக்கவும்", "examples/requirements.example.toml ತೆರೆಯಿರಿ"),
+      L("Actions → latest CI run → end-to-end job", "Actions → latest CI run → end-to-end job", "Actions → latest CI run → end-to-end job", "Actions → latest CI run → end-to-end job", "Actions → latest CI run → end-to-end job"),
+      L("Read the summary: every check of the copy passed", "Summary చదవండి: copy యొక్క ప్రతి check pass", "Summary पढ़ें: copy का हर check pass", "Summary படியுங்கள்: copy-இன் ஒவ்வொரு check-உம் pass", "Summary ಓದಿ: copy ಯ ಪ್ರತಿ check pass")] },
+    custom: { cap: L("Write what you need in one small requirements file. Each row shows a requirement and the key that sets it.", "మీకు కావాల్సింది ఒక చిన్న requirements file లో రాయండి. ప్రతి line ఒక requirement, దాన్ని set చేసే key చూపిస్తుంది.",
+                     "जो चाहिए वह एक छोटी requirements file में लिखें। हर line एक requirement और उसे set करने वाली key दिखाती है।", "உங்களுக்கு வேண்டியதை ஒரு சிறிய requirements file-இல் எழுதுங்கள். ஒவ்வொரு வரியும் ஒரு requirement மற்றும் அதை அமைக்கும் key-ஐக் காட்டுகிறது.",
+                     "ನಿಮಗೆ ಬೇಕಾದುದನ್ನು ಒಂದು ಚಿಕ್ಕ requirements file ನಲ್ಲಿ ಬರೆಯಿರಿ. ಪ್ರತಿ ಸಾಲು ಒಂದು requirement ಮತ್ತು ಅದನ್ನು ಹೊಂದಿಸುವ key ತೋರಿಸುತ್ತದೆ."), rows: ROWS(
+      [L("Product and company name", "Product, company పేరు", "Product और company का नाम", "Product, company பெயர்", "Product, company ಹೆಸರು"), "app_name, company_name"],
+      [L("Brand colours", "Brand colours", "Brand colours", "Brand colours", "Brand colours"), "[theme] accent, accent_dark"],
+      [L("Role names", "Role పేర్లు", "Role के नाम", "Role பெயர்கள்", "Role ಹೆಸರುಗಳು"), "[roles] owner, admin, member, viewer"],
+      [L("Workflow column names", "Workflow column పేర్లు", "Workflow column के नाम", "Workflow column பெயர்கள்", "Workflow column ಹೆಸರುಗಳು"), "[statuses] todo … done"],
+      [L("Up to 10 extra task fields", "10 వరకు extra task fields", "10 तक extra task fields", "10 வரை கூடுதல் task fields", "10 ವರೆಗೆ ಹೆಚ್ಚುವರಿ task fields"), "[[task_fields]] text · number · date · select"]) },
+  },
+  rag: {
+    walk: { cap: WALK_GUEST, steps: [OPEN("ragkb-web.onrender.com"), GUEST,
+      L("Ask: type a question about the demo documents", "Ask: demo documents గురించి ప్రశ్న type చేయండి", "Ask: demo documents के बारे में सवाल लिखें", "Ask: demo documents பற்றி கேள்வி type செய்யுங்கள்", "Ask: demo documents ಬಗ್ಗೆ ಪ್ರಶ್ನೆ type ಮಾಡಿ"),
+      L("Click a citation to see the exact passage", "Citation నొక్కి exact passage చూడండి", "Citation पर click करके exact passage देखें", "Citation-ஐ click செய்து exact passage பாருங்கள்", "Citation click ಮಾಡಿ exact passage ನೋಡಿ"),
+      L("Documents: browse the indexed files", "Documents: index అయిన files చూడండి", "Documents: index हुई files देखें", "Documents: index செய்யப்பட்ட files பாருங்கள்", "Documents: index ಆದ files ನೋಡಿ")] },
+    custom: { cap: CUSTOM_CAP, rows: ROWS(
+      [L("Your own documents", "మీ సొంత documents", "आपके अपने documents", "உங்கள் சொந்த documents", "ನಿಮ್ಮ ಸ್ವಂತ documents"), "Documents → upload PDF, DOCX, MD, TXT, CSV"],
+      [L("Chunk size and overlap", "Chunk size, overlap", "Chunk size और overlap", "Chunk size, overlap", "Chunk size, overlap"), ".env → DEFAULT_CHUNK_SIZE_CHARS"],
+      [L("How strict answers are", "Answers ఎంత strict గా ఉండాలి", "Answers कितने strict हों", "Answers எவ்வளவு strict", "Answers ಎಷ್ಟು strict"), ".env → MIN_RETRIEVAL_SCORE, DEFAULT_TOP_K"],
+      [L("Answers: extractive or Claude", "Answers: extractive లేదా Claude", "Answers: extractive या Claude", "Answers: extractive அல்லது Claude", "Answers: extractive ಅಥವಾ Claude"), ".env → ANSWER_PROVIDER"],
+      [L("Daily AI token budget", "రోజువారీ AI token budget", "रोज़ाना AI token budget", "தினசரி AI token budget", "ದೈನಂದಿನ AI token budget"), ".env → DAILY_TOKEN_BUDGET"]) },
+  },
+  workflow: {
+    walk: { cap: L("Steps 1–4 work on the live demo. Runs and approvals need your own copy, because a guest cannot start anything.", "1–4 steps live demo లో పనిచేస్తాయి. Guest ఏదీ start చేయలేరు కాబట్టి runs, approvals కోసం మీ సొంత copy కావాలి.",
+                    "Steps 1–4 live demo पर काम करते हैं। Guest कुछ शुरू नहीं कर सकता, इसलिए runs और approvals के लिए अपनी copy चाहिए।", "Steps 1–4 live demo-வில் வேலை செய்யும். Guest எதையும் தொடங்க முடியாது, எனவே runs, approvals-க்கு உங்கள் சொந்த copy தேவை.",
+                    "Steps 1–4 live demo ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ. Guest ಏನನ್ನೂ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ, ಆದ್ದರಿಂದ runs, approvals ಗಾಗಿ ನಿಮ್ಮ ಸ್ವಂತ copy ಬೇಕು."), steps: [OPEN("wf-automation-web.onrender.com"), GUEST,
+      L("Templates: the six ready-made workflows", "Templates: ఆరు ready-made workflows", "Templates: छह तैयार workflows", "Templates: ஆறு தயாரான workflows", "Templates: ಆರು ಸಿದ್ಧ workflows"),
+      L("Connectors & sandbox: which tools are allowed", "Connectors & sandbox: ఏ tools కి అనుమతి ఉంది", "Connectors & sandbox: किन tools की अनुमति है", "Connectors & sandbox: எந்த tools-க்கு அனுமதி", "Connectors & sandbox: ಯಾವ tools ಗೆ ಅನುಮತಿ"),
+      L("Own copy: sign in as editor@demo.local, run a template, approve it", "సొంత copy: editor@demo.local గా sign in చేసి, template run చేసి approve చేయండి", "अपनी copy: editor@demo.local से sign in करें, template चलाएँ, approve करें", "சொந்த copy: editor@demo.local ஆக sign in செய்து, template run செய்து approve செய்யுங்கள்", "ಸ್ವಂತ copy: editor@demo.local ಆಗಿ sign in ಮಾಡಿ, template run ಮಾಡಿ approve ಮಾಡಿ")] },
+    custom: { cap: CUSTOM_CAP, rows: ROWS(
+      [L("Your own workflow", "మీ సొంత workflow", "आपका अपना workflow", "உங்கள் சொந்த workflow", "ನಿಮ್ಮ ಸ್ವಂತ workflow"), "Workflows → New from template"],
+      [L("Limits: AI calls, tokens, cost, time", "Limits: AI calls, tokens, cost, time", "Limits: AI calls, tokens, cost, time", "Limits: AI calls, tokens, cost, time", "Limits: AI calls, tokens, cost, time"), "limits in the workflow definition JSON"],
+      [AI_SWITCH, ".env → LLM_PROVIDER"],
+      [L("May people approve their own runs?", "తమ runs ని తామే approve చేయొచ్చా?", "क्या लोग अपने runs ख़ुद approve करें?", "தங்கள் runs-ஐத் தாங்களே approve செய்யலாமா?", "ತಮ್ಮ runs ಅನ್ನು ತಾವೇ approve ಮಾಡಬಹುದೇ?"), ".env → ALLOW_SELF_APPROVAL"],
+      [L("How long data is kept", "Data ఎంత కాలం ఉంచాలి", "Data कितने समय रखें", "Data எவ்வளவு காலம் வைப்பது", "Data ಎಷ್ಟು ಕಾಲ ಇಡುವುದು"), ".env → RETENTION_DAYS"]) },
+  },
+  taskflow: {
+    walk: { cap: WALK_LOCAL, steps: [
+      L("Start your copy and open localhost:8080", "మీ copy start చేసి localhost:8080 ఓపెన్ చేయండి", "अपनी copy चलाएँ और localhost:8080 खोलें", "உங்கள் copy-ஐத் தொடங்கி localhost:8080 திறக்கவும்", "ನಿಮ್ಮ copy ಪ್ರಾರಂಭಿಸಿ localhost:8080 ತೆರೆಯಿರಿ"),
+      L("Sign in as owner@example.com with your DEMO_PASSWORD", "owner@example.com గా మీ DEMO_PASSWORD తో sign in", "owner@example.com से अपने DEMO_PASSWORD के साथ sign in", "owner@example.com ஆக உங்கள் DEMO_PASSWORD உடன் sign in", "owner@example.com ಆಗಿ ನಿಮ್ಮ DEMO_PASSWORD ಜೊತೆ sign in"),
+      L("Projects → Website relaunch: List, Board, Calendar", "Projects → Website relaunch: List, Board, Calendar", "Projects → Website relaunch: List, Board, Calendar", "Projects → Website relaunch: List, Board, Calendar", "Projects → Website relaunch: List, Board, Calendar"),
+      L("AI task breakdown: review the draft, then create tasks", "AI task breakdown: draft చూసి, tasks create చేయండి", "AI task breakdown: draft देखें, फिर tasks बनाएँ", "AI task breakdown: draft-ஐப் பார்த்து, tasks உருவாக்குங்கள்", "AI task breakdown: draft ನೋಡಿ, tasks ರಚಿಸಿ"),
+      L("Members: invite someone; Audit & jobs: see the log", "Members: ఒకరిని invite చేయండి; Audit & jobs: log చూడండి", "Members: किसी को invite करें; Audit & jobs: log देखें", "Members: ஒருவரை invite செய்யுங்கள்; Audit & jobs: log பாருங்கள்", "Members: ಒಬ್ಬರನ್ನು invite ಮಾಡಿ; Audit & jobs: log ನೋಡಿ")] },
+    custom: { cap: L("TaskFlow can be customized automatically: write these in a requirements file and run the Privacy-First Customizer. It also adds the database migration and tests.",
+                     "TaskFlow ని automatic గా customize చేయొచ్చు: ఇవి requirements file లో రాసి Privacy-First Customizer run చేయండి. Database migration, tests కూడా అదే add చేస్తుంది.",
+                     "TaskFlow को अपने-आप customize किया जा सकता है: ये requirements file में लिखें और Privacy-First Customizer चलाएँ। Database migration और tests भी वही जोड़ता है।",
+                     "TaskFlow-ஐ தானாக customize செய்யலாம்: இவற்றை requirements file-இல் எழுதி Privacy-First Customizer-ஐ இயக்குங்கள். Database migration, tests-ஐயும் அதுவே சேர்க்கும்.",
+                     "TaskFlow ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ customize ಮಾಡಬಹುದು: ಇವನ್ನು requirements file ನಲ್ಲಿ ಬರೆದು Privacy-First Customizer ಚಲಾಯಿಸಿ. Database migration, tests ಅನ್ನೂ ಅದೇ ಸೇರಿಸುತ್ತದೆ."), rows: null },
+  },
+  opsdash: {
+    walk: { cap: WALK_OPEN, steps: [OPEN("opsdash-d6z6.onrender.com"),
+      L("Overview: the KPIs and their trends", "Overview: KPIs, వాటి trends", "Overview: KPIs और उनके trends", "Overview: KPIs, அவற்றின் trends", "Overview: KPIs, ಅವುಗಳ trends"),
+      L("Click a breakdown bar to drill down to the orders", "Breakdown bar నొక్కి orders వరకు drill down", "Breakdown bar पर click करके orders तक drill down", "Breakdown bar-ஐ click செய்து orders வரை drill down", "Breakdown bar click ಮಾಡಿ orders ವರೆಗೆ drill down"),
+      L("Data quality: rejected rows with file and line", "Data quality: file, line తో rejected rows", "Data quality: file और line के साथ rejected rows", "Data quality: file, line உடன் rejected rows", "Data quality: file, line ಜೊತೆ rejected rows"),
+      L("Metric dictionary: how each KPI is calculated", "Metric dictionary: ప్రతి KPI ఎలా లెక్కిస్తారు", "Metric dictionary: हर KPI कैसे निकाला जाता है", "Metric dictionary: ஒவ்வொரு KPI-யும் எப்படி கணக்கிடப்படுகிறது", "Metric dictionary: ಪ್ರತಿ KPI ಹೇಗೆ ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತದೆ")] },
+    custom: { cap: CUSTOM_CAP, rows: ROWS(
+      [OWN_DATA, "data/raw/*.csv (columns: docs/data-dictionary.md)"],
+      [L("Size of the synthetic data", "Synthetic data పరిమాణం", "Synthetic data का आकार", "Synthetic data அளவு", "Synthetic data ಗಾತ್ರ"), "opsdash generate --days --orders-per-day"],
+      [L("Your KPI definitions", "మీ KPI definitions", "आपकी KPI definitions", "உங்கள் KPI definitions", "ನಿಮ್ಮ KPI definitions"), "backend/metrics/metric_definitions.yaml"],
+      [L("When data counts as stale", "Data ఎప్పుడు stale అవుతుంది", "Data कब stale माना जाए", "Data எப்போது stale", "Data ಯಾವಾಗ stale"), ".env → STALE_AFTER_HOURS"]) },
+  },
+  salesforce: {
+    walk: { cap: L("Follow these steps in your own free Salesforce Developer org.", "మీ సొంత ఉచిత Salesforce Developer org లో ఈ steps follow చేయండి.", "अपने मुफ़्त Salesforce Developer org में ये steps follow करें।",
+                   "உங்கள் சொந்த இலவச Salesforce Developer org-இல் இந்த steps-ஐப் பின்பற்றுங்கள்.", "ನಿಮ್ಮ ಸ್ವಂತ ಉಚಿತ Salesforce Developer org ನಲ್ಲಿ ಈ steps ಅನುಸರಿಸಿ."), steps: [
+      L("Sign up for a free Developer Edition org", "ఉచిత Developer Edition org కి sign up", "मुफ़्त Developer Edition org के लिए sign up", "இலவச Developer Edition org-க்கு sign up", "ಉಚಿತ Developer Edition org ಗೆ sign up"),
+      L("Deploy with scripts/deploy.sh and sample data", "scripts/deploy.sh, sample data తో deploy", "scripts/deploy.sh और sample data से deploy", "scripts/deploy.sh, sample data உடன் deploy", "scripts/deploy.sh, sample data ಜೊತೆ deploy"),
+      L("Sales workspace: search and filter leads", "Sales workspace: leads search, filter", "Sales workspace: leads search और filter", "Sales workspace: leads search, filter", "Sales workspace: leads search, filter"),
+      L("Create a lead: it is routed and gets a follow-up task", "Lead create చేయండి: route అయ్యి follow-up task వస్తుంది", "Lead बनाएँ: route होकर follow-up task मिलता है", "Lead உருவாக்குங்கள்: route ஆகி follow-up task கிடைக்கும்", "Lead ರಚಿಸಿ: route ಆಗಿ follow-up task ಸಿಗುತ್ತದೆ"),
+      L("Close a deal as Won: an onboarding checklist appears", "Deal ని Won గా close చేయండి: onboarding checklist వస్తుంది", "Deal को Won करें: onboarding checklist आती है", "Deal-ஐ Won ஆக close செய்யுங்கள்: onboarding checklist வரும்", "Deal ಅನ್ನು Won ಆಗಿ close ಮಾಡಿ: onboarding checklist ಬರುತ್ತದೆ")] },
+    custom: { cap: L("Most behaviour is configuration, not code: change these records in Setup to match your sales process.", "చాలా behaviour code కాదు, configuration: మీ sales process కి తగ్గట్టు Setup లో ఈ records మార్చండి.",
+                     "ज़्यादातर behaviour code नहीं, configuration है: अपने sales process के हिसाब से Setup में ये records बदलें।", "பெரும்பாலான behaviour code அல்ல, configuration: உங்கள் sales process-க்கு ஏற்ப Setup-இல் இந்த records-ஐ மாற்றுங்கள்.",
+                     "ಹೆಚ್ಚಿನ behaviour code ಅಲ್ಲ, configuration: ನಿಮ್ಮ sales process ಗೆ ತಕ್ಕಂತೆ Setup ನಲ್ಲಿ ಈ records ಬದಲಿಸಿ."), rows: ROWS(
+      [L("Which team gets which lead", "ఏ lead ఏ team కి", "कौन-सा lead किस team को", "எந்த lead எந்த team-க்கு", "ಯಾವ lead ಯಾವ team ಗೆ"), "Lead_Routing_Rule__mdt"],
+      [L("Follow-up task for each stage", "ప్రతి stage కి follow-up task", "हर stage का follow-up task", "ஒவ்வொரு stage-க்கும் follow-up task", "ಪ್ರತಿ stage ಗೆ follow-up task"), "Stage_Follow_Up_Rule__mdt"],
+      [L("Onboarding checklist steps", "Onboarding checklist steps", "Onboarding checklist steps", "Onboarding checklist steps", "Onboarding checklist steps"), "Onboarding_Template_Item__mdt"],
+      [L("Company-data integration on or off", "Company-data integration on/off", "Company-data integration on/off", "Company-data integration on/off", "Company-data integration on/off"), "CRM_Settings__c"]) },
+  },
+  codereview: {
+    walk: { cap: WALK_LOCAL, steps: [
+      L("Install it (README → Install)", "Install చేయండి (README → Install)", "Install करें (README → Install)", "Install செய்யுங்கள் (README → Install)", "Install ಮಾಡಿ (README → Install)"),
+      L("Scan the sample repository with the mock AI", "Sample repository ని mock AI తో scan", "Sample repository को mock AI से scan", "Sample repository-ஐ mock AI உடன் scan", "Sample repository ಅನ್ನು mock AI ಜೊತೆ scan"),
+      L("Open the HTML report: findings with file and line", "HTML report ఓపెన్: file, line తో findings", "HTML report खोलें: file और line के साथ findings", "HTML report திறக்கவும்: file, line உடன் findings", "HTML report ತೆರೆಯಿರಿ: file, line ಜೊತೆ findings"),
+      L("Open the web UI to browse scans", "Scans చూడడానికి web UI ఓపెన్", "Scans देखने के लिए web UI खोलें", "Scans பார்க்க web UI திறக்கவும்", "Scans ನೋಡಲು web UI ತೆರೆಯಿರಿ"),
+      L("Review only your changes: --base main", "మీ మార్పులు మాత్రమే review: --base main", "सिर्फ़ अपने बदलाव review: --base main", "உங்கள் மாற்றங்களை மட்டும் review: --base main", "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಮಾತ್ರ review: --base main")] },
+    custom: { cap: CUSTOM_CAP, rows: ROWS(
+      [L("Which repositories it may read", "ఏ repositories చదవొచ్చు", "कौन-सी repositories पढ़ सकता है", "எந்த repositories-ஐப் படிக்கலாம்", "ಯಾವ repositories ಓದಬಹುದು"), ".env → ALLOWED_REPO_ROOTS"],
+      [AI_SWITCH, ".env → AI_PROVIDER, or --ai off | mock | anthropic"],
+      [L("When CI should fail", "CI ఎప్పుడు fail అవ్వాలి", "CI कब fail हो", "CI எப்போது fail ஆக வேண்டும்", "CI ಯಾವಾಗ fail ಆಗಬೇಕು"), "--fail-on high"],
+      [L("Sandbox on/off and its image", "Sandbox on/off, దాని image", "Sandbox on/off और उसकी image", "Sandbox on/off, அதன் image", "Sandbox on/off, ಅದರ image"), ".env → SANDBOX, SANDBOX_IMAGE"],
+      [L("Scans per hour", "గంటకు scans", "प्रति घंटा scans", "மணிக்கு scans", "ಗಂಟೆಗೆ scans"), ".env → SCANS_PER_HOUR"]) },
+  },
+  finrisk: {
+    walk: { cap: WALK_OPEN, steps: [OPEN("finrisk-dn6p.onrender.com"),
+      L("Overview: the risk notice and the saved results", "Overview: risk notice, saved results", "Overview: risk notice और saved results", "Overview: risk notice, saved results", "Overview: risk notice, saved results"),
+      L("Runs: open a run to see its results and robustness checks", "Runs: ఒక run ఓపెన్ చేసి results, robustness checks చూడండి", "Runs: एक run खोलकर results और robustness checks देखें", "Runs: ஒரு run-ஐத் திறந்து results, robustness checks பாருங்கள்", "Runs: ಒಂದು run ತೆರೆದು results, robustness checks ನೋಡಿ"),
+      L("Data & quality: the checks on the price data", "Data & quality: price data పై checks", "Data & quality: price data की जाँच", "Data & quality: price data மீதான checks", "Data & quality: price data ಮೇಲಿನ checks"),
+      L("New backtest: pick a strategy and its parameters", "New backtest: strategy, parameters ఎంచుకోండి", "New backtest: strategy और parameters चुनें", "New backtest: strategy, parameters தேர்ந்தெடுங்கள்", "New backtest: strategy, parameters ಆಯ್ಕೆಮಾಡಿ")] },
+    custom: { cap: CUSTOM_CAP, rows: ROWS(
+      [L("Your own price data (OHLCV CSV)", "మీ సొంత price data (OHLCV CSV)", "आपका अपना price data (OHLCV CSV)", "உங்கள் சொந்த price data (OHLCV CSV)", "ನಿಮ್ಮ ಸ್ವಂತ price data (OHLCV CSV)"), "finrisk import FILE --symbol S --timeframe 1d"],
+      [L("Strategy and parameters", "Strategy, parameters", "Strategy और parameters", "Strategy, parameters", "Strategy, parameters"), "New backtest page, or finrisk backtest --params"],
+      [L("Assistant: offline or Claude", "Assistant: offline లేదా Claude", "Assistant: offline या Claude", "Assistant: offline அல்லது Claude", "Assistant: offline ಅಥವಾ Claude"), ".env → LLM_PROVIDER"],
+      [L("Database password", "Database password", "Database password", "Database password", "Database password"), ".env → POSTGRES_PASSWORD"]) },
+  },
+};
+EXTRA.taskflow.custom.rows = EXTRA.customizer.custom.rows;
+CH.forEach((c) => {
+  const x = EXTRA[c.id]; if (!x) return;
+  const t = c.scenes.findIndex((s) => s.type === "terminal");
+  c.scenes.splice(t, 0, { type: "walk", ...x.walk }, { type: "custom", ...x.custom });
+});
+
+// ---- one video for everything, or one video per project (?p=<id>) ------------------------------
+const params = new URLSearchParams(location.search);
+const ONLY = CH.find((c) => c.id === params.get("p") && c.id !== "start") || null;
 const TL = [];
-CH.forEach((c, ci) => c.scenes.forEach((s, si) => TL.push({ ci, si, s })));
+CH.forEach((c, ci) => { if (!ONLY || c === ONLY) c.scenes.forEach((s, si) => TL.push({ ci, si, s })); });
 const firstOf = CH.map((_, ci) => TL.findIndex((t) => t.ci === ci));
+const RATE = Math.min(4, Math.max(0.25, Number(params.get("rate")) || 1));
 
 const $ = (id) => document.getElementById(id);
-const params = new URLSearchParams(location.search);
 const guess = (navigator.language || "en").slice(0, 2);
 let lang = LANGS.includes(params.get("lang")) ? params.get("lang") : (LANGS.includes(guess) ? guess : "en");
 let pos = Math.max(0, firstOf[Math.max(0, CH.findIndex((c) => c.id === params.get("ch")))] || 0);
 let playing = false, voice = false, timer = null, raf = 0, startedAt = 0, duration = 1;
 const tr = (o) => (o && typeof o === "object" ? o[lang] ?? o.en : o);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const DUR = { title: 6500, flow: 9000, features: 8500, browser: 8500, terminal: 9500 };
-const sceneDur = (t) => Math.max(DUR[t.s.type], tr(t.s.cap).length * 75);
+const DUR = { title: 6500, flow: 9000, features: 8500, browser: 8500, walk: 10000, custom: 10000, terminal: 9500 };
+const sceneDur = (t) => Math.max(DUR[t.s.type], tr(t.s.cap).length * 75) / RATE;
+const ALL = L("▶ All projects in one video", "▶ అన్ని projects ఒకే video లో", "▶ सभी projects एक video में", "▶ அனைத்து projects ஒரே video-வில்", "▶ ಎಲ್ಲಾ projects ಒಂದೇ video ದಲ್ಲಿ");
+const SCENE = L("Scene", "Scene", "Scene", "காட்சி", "ದೃಶ್ಯ");
 
 function voiceFor(l) {
   if (!window.speechSynthesis) return null;
@@ -554,8 +734,10 @@ function voiceFor(l) {
 
 function renderChrome() {
   document.documentElement.lang = lang;
-  $("h-title").textContent = tr(UI.title);
-  $("h-sub").textContent = tr(UI.sub);
+  $("h-title").textContent = ONLY ? `${ONLY.icon} ${tr(ONLY.name)} – ${tr(UI.title)}` : tr(UI.title);
+  $("h-sub").textContent = ONLY ? tr(UI.oneSub) : tr(UI.sub);
+  $("chapter").hidden = !!ONLY;
+  document.title = ONLY ? `${tr(ONLY.name)} – ${tr(UI.title)}` : `${tr(UI.title)} – Manikanth Olapuwar`;
   $("foot").textContent = tr(UI.foot);
   $("lang-label").textContent = tr(UI.language);
   $("lang").value = lang;
@@ -563,15 +745,17 @@ function renderChrome() {
   $("chapter").innerHTML = CH.map((c, i) => `<option value="${i}" ${i === cur ? "selected" : ""}>${i + 1}. ${c.icon} ${esc(tr(c.name))}</option>`).join("");
   const c = CH[cur];
   $("links").innerHTML = `<a class="linkbtn" href="${c.repo ? GH + c.repo : GH.slice(0, -1)}" target="_blank" rel="noopener">${esc(tr(UI.github))}</a>` +
-    (c.live ? `<a class="linkbtn primary" href="${c.live}" target="_blank" rel="noopener">${esc(tr(UI.live))}</a>` : "");
+    (c.live ? `<a class="linkbtn primary" href="${c.live}" target="_blank" rel="noopener">${esc(tr(UI.live))}</a>` : "") +
+    (ONLY ? `<a class="linkbtn" href="./?lang=${lang}">${esc(tr(ALL))}</a>` : "");
   $("voice").textContent = tr(voice ? UI.voiceOn : UI.voiceOff);
   $("voice").setAttribute("aria-pressed", String(voice));
   $("voice-note").textContent = voice && window.speechSynthesis && !voiceFor(lang) ? tr(UI.noVoice) : tr(UI.voiceHint);
   $("play").textContent = playing ? "⏸" : "▶";
-  $("count").textContent = `${tr(UI.chapter)} ${cur + 1}/${CH.length} · ${TL[pos].si + 1}/${c.scenes.length}`;
+  $("count").textContent = ONLY ? `${tr(SCENE)} ${pos + 1}/${TL.length} · ${tr(UI.tags[TL[pos].s.type])}`
+    : `${tr(UI.chapter)} ${cur + 1}/${CH.length} · ${TL[pos].si + 1}/${c.scenes.length}`;
   const seek = $("seek");
   seek.querySelectorAll(".tick").forEach((e) => e.remove());
-  firstOf.slice(1).forEach((p) => { const t = document.createElement("div"); t.className = "tick"; t.style.left = `${(p / TL.length) * 100}%`; seek.appendChild(t); });
+  (ONLY ? TL.map((_, i) => i) : firstOf).slice(1).forEach((p) => { const t = document.createElement("div"); t.className = "tick"; t.style.left = `${(p / TL.length) * 100}%`; seek.appendChild(t); });
   seek.setAttribute("aria-valuenow", String(pos + 1)); seek.setAttribute("aria-valuemax", String(TL.length));
 }
 
@@ -590,6 +774,10 @@ function visual(t) {
     return tag + `<div class="browser" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><div class="url" data-type="https://${esc(s.url)}"></div></div>
       <div class="page">${[70, 52, 84, 40].map((w, i) => `<div class="sk" style="width:${w}%;animation-delay:${1.4 + i * 0.2}s"></div>`).join("")}
       ${s.buttons.map((b, i) => `<div class="pbtn ${i ? "alt" : ""}" style="animation-delay:${2.3 + i * 0.3}s">${esc(b)}</div>`).join("")}</div><div class="cursor"></div></div>`;
+  if (s.type === "walk")
+    return tag + `<ol class="walk">` + s.steps.map((st, i) => `<li style="animation-delay:${0.3 + i * 0.7}s"><span>${i + 1}</span>${esc(tr(st))}</li>`).join("") + `</ol>`;
+  if (s.type === "custom")
+    return tag + (s.rows ? `<div class="custom">` + s.rows.map((r, i) => `<div class="crow" style="animation-delay:${0.3 + i * 0.6}s"><span class="what">⚙ ${esc(tr(r.what))}</span><code>${esc(r.where)}</code></div>`).join("") + `</div>` : "");
   return tag + `<div class="term" aria-label="Commands">${s.lines.map((l) => `<div data-line="${esc(l)}"></div>`).join("")}</div>`;
 }
 
@@ -610,6 +798,10 @@ function animate(root, s) {
   if (s.type === "flow") {
     const steps = root.querySelectorAll(".step"); let k = 0;
     const t = setInterval(() => { if (!root.isConnected) return clearInterval(t); steps.forEach((e, j) => e.classList.toggle("lit", j === k)); k = (k + 1) % steps.length; }, 900);
+  }
+  if (s.type === "walk") {
+    const items = root.querySelectorAll(".walk li"); let k = 0;
+    const t = setInterval(() => { if (!root.isConnected) return clearInterval(t); items.forEach((e, j) => e.classList.toggle("lit", j === k)); k = (k + 1) % items.length; }, 1400);
   }
   if (s.type === "terminal") {
     const rows = [...root.querySelectorAll(".term div")]; let r = 0, c = 0;
@@ -652,7 +844,8 @@ function show(i) {
   duration = sceneDur(t); startedAt = performance.now();
   if (playing) { const spoken = speak(tr(t.s.cap)); timer = setTimeout(next, spoken ? duration + 20000 : duration); }
   paintProgress();
-  history.replaceState(null, "", `?ch=${CH[t.ci].id}&lang=${lang}`);
+  const keep = params.get("rate") ? `&rate=${params.get("rate")}` : "";
+  history.replaceState(null, "", (ONLY ? `?p=${ONLY.id}` : `?ch=${CH[t.ci].id}`) + `&lang=${lang}` + keep);
 }
 function next() { if (pos + 1 < TL.length) show(pos + 1); else setPlaying(false); }
 function setPlaying(on) {

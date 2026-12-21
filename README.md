@@ -9,6 +9,8 @@ One animated video about the 9 portfolio projects of Manikanth Olapuwar: how eac
 - Optional narration uses the voices built into your browser (Web Speech API). Nothing is downloaded or sent anywhere; if a voice for a language is not installed, the captions are still shown.
 - One static HTML file, no build, no tracking, no external requests.
 
-Deep links: `?ch=<chapter>&lang=<en|te|hi|ta|kn>`, for example `?ch=lidar&lang=ta`.
+- **One video per project, too:** `?p=<project>&lang=<en|te|hi|ta|kn>` plays only that project (7 scenes: what it is, how it works, features, try it, step by step, fit it to your requirements, get your own copy). Each project's GitHub README links to its own video, with an animated preview.
+
+Deep links: full video `?ch=<chapter>&lang=…`, one project `?p=<project>&lang=…`, for example `?p=lidar&lang=ta`. Projects: `lidar`, `customizer`, `rag`, `workflow`, `taskflow`, `opsdash`, `salesforce`, `codereview`, `finrisk`.
 
 Created and maintained by Manikanth Olapuwar, built with AI-assisted development (Claude Code). MIT License.
