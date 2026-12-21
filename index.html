@@ -724,6 +724,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const DUR = { title: 6500, flow: 9000, features: 8500, browser: 8500, walk: 10000, custom: 10000, terminal: 9500 };
 const sceneDur = (t) => Math.max(DUR[t.s.type], tr(t.s.cap).length * 75) / RATE;
 const ALL = L("▶ All projects in one video", "▶ అన్ని projects ఒకే video లో", "▶ सभी projects एक video में", "▶ அனைத்து projects ஒரே video-வில்", "▶ ಎಲ್ಲಾ projects ಒಂದೇ video ದಲ್ಲಿ");
+const CUST = L("💬 Customize it in your browser (no coding)", "💬 Browser లోనే customize చేయండి (coding అవసరం లేదు)", "💬 Browser में ही customize करें (coding की ज़रूरत नहीं)",
+  "💬 Browser-இலேயே customize செய்யுங்கள் (coding தேவையில்லை)", "💬 Browser ನಲ್ಲೇ customize ಮಾಡಿ (coding ಬೇಕಿಲ್ಲ)");
 const SCENE = L("Scene", "Scene", "Scene", "காட்சி", "ದೃಶ್ಯ");
 
 function voiceFor(l) {
@@ -746,6 +748,7 @@ function renderChrome() {
   const c = CH[cur];
   $("links").innerHTML = `<a class="linkbtn" href="${c.repo ? GH + c.repo : GH.slice(0, -1)}" target="_blank" rel="noopener">${esc(tr(UI.github))}</a>` +
     (c.live ? `<a class="linkbtn primary" href="${c.live}" target="_blank" rel="noopener">${esc(tr(UI.live))}</a>` : "") +
+    (["taskflow", "customizer"].includes(c.id) ? `<a class="linkbtn primary" href="./customize/">${esc(tr(CUST))}</a>` : "") +
     (ONLY ? `<a class="linkbtn" href="./?lang=${lang}">${esc(tr(ALL))}</a>` : "");
   $("voice").textContent = tr(voice ? UI.voiceOn : UI.voiceOff);
   $("voice").setAttribute("aria-pressed", String(voice));

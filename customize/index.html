@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customize TaskFlow in your browser – Privacy-First Project Customizer</title>
+<meta name="description" content="Tell the chat what you need and download your own customized copy of TaskFlow. Built inside your browser; nothing is uploaded.">
+<style>
+  :root { --bg: #0b1222; --panel: #111c33; --card: #17233f; --text: #e8eefc; --muted: #9fb0d0; --accent: #4f8cff; --accent2: #22c3a6; --warn: #ffb547; --bad: #ff7b7b; --line: #2a3a60; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; }
+  header, main, footer { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 18px; }
+  h1 { font-size: 1.4rem; margin: 0; }
+  header p { color: var(--muted); margin: 6px 0 4px; }
+  .privacy { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+  .pill { background: #10283a; border: 1px solid #1d5a5a; color: #9fe8d8; border-radius: 999px; padding: 3px 10px; font-size: .82rem; }
+  main { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; align-items: start; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+  .chat { display: flex; flex-direction: column; height: min(78vh, 720px); }
+  .log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; line-height: 1.45; white-space: pre-wrap; }
+  .bot { background: var(--card); border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .me { background: #1f4fa8; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .msg .ex { display: block; margin-top: 6px; color: #9fe8d8; font-style: italic; }
+  .composer { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); }
+  textarea { flex: 1; resize: none; height: 64px; background: #0c152b; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: inherit; }
+  button { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font: inherit; cursor: pointer; }
+  button.primary { background: var(--accent2); border-color: var(--accent2); color: #062a24; font-weight: 700; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--warn); outline-offset: 2px; }
+  .side { padding: 14px; }
+  .side h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  .side .hint { color: var(--muted); font-size: .85rem; margin: 0 0 10px; }
+  label { display: block; font-size: .85rem; color: var(--muted); margin: 8px 0 3px; }
+  input, select { width: 100%; background: #0c152b; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  .grid2 label { margin-top: 4px; }
+  .colour { display: flex; gap: 8px; align-items: center; }
+  .swatch { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); flex: none; }
+  .field { display: grid; grid-template-columns: 1.4fr .9fr 1.4fr auto; gap: 6px; margin-bottom: 6px; }
+  .field button { padding: 4px 9px; }
+  fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 10px 0 0; padding: 6px 10px 10px; }
+  legend { color: var(--accent2); font-size: .9rem; padding: 0 4px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .status { font-size: .85rem; color: var(--muted); margin-top: 10px; min-height: 1.3em; }
+  .problems { color: var(--bad); font-size: .88rem; margin: 8px 0 0; padding-left: 18px; }
+  .plan { font-size: .88rem; margin-top: 8px; }
+  .plan li { margin: 2px 0; }
+  .ai { margin-top: 14px; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+  .ai code, footer code { background: #0c152b; padding: 1px 5px; border-radius: 5px; }
+  footer { color: var(--muted); font-size: .85rem; padding: 18px 16px 30px; }
+  a { color: #8fb6ff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🛠️ Customize TaskFlow in your browser</h1>
+  <p>Tell the chat what you need, in plain words. It builds your own copy of <a href="https://github.com/olapuwarmanikanth-dev/ai-project-management-saas" target="_blank" rel="noopener">TaskFlow</a> (a team task manager) with your name, colours, roles, stages and extra fields, and you download it as a ZIP. No coding needed.</p>
+  <div class="privacy">
+    <span class="pill">🔒 Built inside your browser</span><span class="pill">Nothing is uploaded</span><span class="pill">No account</span><span class="pill">Free</span><span class="pill">Same engine as the command-line tool</span>
+  </div>
+</header>
+<main>
+  <section class="chat" aria-label="Chat">
+    <div class="log" id="log" aria-live="polite"></div>
+    <form class="composer" id="composer">
+      <label for="say" class="sr" style="position:absolute;left:-9999px">Your message</label>
+      <textarea id="say" placeholder="Type what you need… (Enter to send)"></textarea>
+      <button type="submit" class="primary">Send</button>
+    </form>
+  </section>
+  <section class="side" aria-label="Your requirements">
+    <h2>Your requirements</h2>
+    <p class="hint">The chat fills this in. You can also type here directly. Empty means “keep the original”.</p>
+    <label for="f-app">App name</label><input id="f-app" maxlength="40" placeholder="TaskFlow">
+    <label for="f-company">Company / organisation (shown in the demo data)</label><input id="f-company" maxlength="80" placeholder="Acme">
+    <label for="f-colour">Brand colour</label>
+    <div class="colour"><span class="swatch" id="sw1" title="Light mode"></span><span class="swatch" id="sw2" title="Dark mode"></span><input id="f-colour" placeholder="e.g. green or #0b6e4f"></div>
+    <fieldset><legend>Role names (most to least power)</legend><div class="grid2" id="roles"></div></fieldset>
+    <fieldset><legend>Stage names (task columns)</legend><div class="grid2" id="statuses"></div></fieldset>
+    <fieldset><legend>Extra task fields (up to 10)</legend><div id="fields"></div><button type="button" id="add-field">+ Add a field</button></fieldset>
+    <div class="actions">
+      <button type="button" id="check">1. Check my plan</button>
+      <button type="button" id="build" class="primary" disabled>2. Download my copy (ZIP)</button>
+    </div>
+    <div class="status" id="status">Loading the customizer engine…</div>
+    <ul class="problems" id="problems" hidden></ul>
+    <div class="plan" id="plan" hidden></div>
+    <div class="ai" id="ai">
+      <b>Optional: use your own local AI.</b> If you have <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> on this computer, the chat can use it to understand longer or unusual sentences. It runs on your computer only.
+      <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" id="ai-connect">Connect to Ollama</button><select id="ai-model" hidden aria-label="Model"></select><span id="ai-state"></span></div>
+      <div id="ai-help" hidden style="margin-top:6px">Could not reach Ollama at <code>http://localhost:11434</code>. Start Ollama, and allow this page once: <code>setx OLLAMA_ORIGINS "https://olapuwarmanikanth-dev.github.io"</code>, then restart Ollama. The chat works without it.</div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><b>What you get:</b> a ZIP with the full TaskFlow source code changed to your requirements, plus <code>CUSTOMIZATION_REPORT.md</code> listing every change. To run it: unzip, install <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">Docker Desktop</a>, and follow “Run it” in the README inside the ZIP.</p>
+  <p><b>How it works:</b> this page runs the <a href="https://github.com/olapuwarmanikanth-dev/privacy-first-project-customizer" target="_blank" rel="noopener">Privacy-First Project Customizer</a> (Python) inside your browser with <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a>, served from this site. Every change is an exact, checked edit; if anything does not fit, it stops and says why. The same requirements on the command line give the same files. Only TaskFlow can be customized for now.</p>
+  <p>Created and maintained by Manikanth Olapuwar, built with AI-assisted development (Claude Code). MIT License. Third-party: Pyodide (MPL-2.0) and the Python standard library (PSF licence); see <a href="pyodide/LICENSES.md">licences</a>.</p>
+</footer>
+
+<script type="module">
+import * as C from "./chat.js";
+
+const $ = (id) => document.getElementById(id);
+const state = { app_name: "", company_name: "", colour: "", accent: "", accent_dark: "", roles: {}, statuses: {}, task_fields: [] };
+const asked = new Set();
+let asking = null, runner = null, py = null, usedAI = false, ai = null, lastCheckedJson = null;
+
+const QUESTIONS = {
+  app_name: "What should your app be called? (or say “skip”)",
+  company_name: "What is your company or organisation name? It is used in the demo data.",
+  colour: "Which brand colour? A name like green, blue, purple, orange, or a code like #0b6e4f.",
+  roles: "TaskFlow has 4 levels of users, from most to least power (owner, admin, member, viewer). What do you call them?\nExample: Partner, Manager, Associate, Client",
+  statuses: "Tasks move through 4 stages (to do, in progress, in review, done). What do you call them?\nExample: New, Working, Checking, Finished",
+  task_fields: "Any extra details to store on each task? Up to 10.\nExample: client reference, billable hours, court date, matter type (Contract, Property, Other)",
+};
+const filled = { app_name: () => state.app_name, company_name: () => state.company_name, colour: () => state.accent,
+  roles: () => Object.values(state.roles).some(Boolean), statuses: () => Object.values(state.statuses).some(Boolean), task_fields: () => state.task_fields.length };
+
+// ---- chat -------------------------------------------------------------------------------------
+function say(text, who = "bot", example) {
+  const d = document.createElement("div");
+  d.className = `msg ${who}`;
+  d.textContent = text;
+  if (example) { const e = document.createElement("span"); e.className = "ex"; e.textContent = example; d.appendChild(e); }
+  $("log").appendChild(d); $("log").scrollTop = $("log").scrollHeight;
+}
+function nextQuestion() {
+  asking = C.SLOTS.find((s) => !asked.has(s) && !filled[s]()) || null;
+  if (asking) { asked.add(asking); say(QUESTIONS[asking]); }
+  else say("That's everything I need. Check the panel, change anything you like, then press “1. Check my plan”.");
+}
+function describe(update) {
+  const parts = [];
+  if (update.app_name) parts.push(`name: ${update.app_name}`);
+  if (update.company_name) parts.push(`company: ${update.company_name}`);
+  if (update.accent) parts.push(`colour: ${update.accent}`);
+  if (update.roles) parts.push(`roles: ${Object.values(update.roles).join(", ")}`);
+  if (update.statuses) parts.push(`stages: ${Object.values(update.statuses).join(", ")}`);
+  if (update.task_fields) parts.push(`fields: ${update.task_fields.map((f) => `${f.label} (${f.type}${f.options ? ": " + f.options.join(", ") : ""})`).join("; ")}`);
+  return parts;
+}
+function merge(update) {
+  for (const k of ["app_name", "company_name", "accent", "accent_dark"]) if (update[k]) state[k] = update[k];
+  if (update.accent) state.colour = update.accent;
+  if (update.roles) state.roles = { ...update.roles };
+  if (update.statuses) state.statuses = { ...update.statuses };
+  if (update.task_fields) state.task_fields = update.task_fields;
+  render(); invalidate();
+}
+async function onMessage(text) {
+  say(text, "me");
+  let res = C.understand(text, asking);
+  if (ai && !res.skipped && !C.SKIP.test(text.trim())) {
+    try { const u = await aiUnderstand(text); if (u && Object.keys(u).length) { res = { update: u }; usedAI = true; } }
+    catch { say("(My local AI did not answer, so I used the built-in rules.)"); }
+  }
+  if (res.skipped) { say("OK, I'll keep the original for that."); return nextQuestion(); }
+  const parts = describe(res.update);
+  if (!parts.length) { say(asking ? "Sorry, I didn't understand that. You can answer in a few words, or type it in the panel on the right." : "Sorry, I didn't understand. Try something like:", "bot", asking ? undefined : "Name it ShopTrack for Sri Ram Traders, blue colour"); return; }
+  merge(res.update);
+  let reply = "Got it:\n• " + parts.join("\n• ");
+  if (res.update._extraRoles) reply += `\n(TaskFlow has 4 roles, so I used the first 4.)`;
+  if (res.update._extraStatuses) reply += `\n(TaskFlow has 4 stages, so I used the first 4.)`;
+  say(reply);
+  nextQuestion();
+}
+$("composer").addEventListener("submit", (e) => { e.preventDefault(); const t = $("say").value.trim(); if (!t) return; $("say").value = ""; onMessage(t); });
+$("say").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("composer").requestSubmit(); } });
+
+// ---- side panel -------------------------------------------------------------------------------
+const ROLE_HINT = { owner: "Owner", admin: "Admin", member: "Member", viewer: "Viewer" };
+const STATUS_HINT = { todo: "To do", in_progress: "In progress", in_review: "In review", done: "Done" };
+function labelInputs(box, keys, hints, obj) {
+  box.innerHTML = "";
+  for (const k of keys) {
+    const id = `${box.id}-${k}`;
+    const l = document.createElement("label"); l.htmlFor = id; l.textContent = hints[k];
+    const i = document.createElement("input"); i.id = id; i.maxLength = 40; i.placeholder = hints[k]; i.value = obj[k] || "";
+    i.addEventListener("input", () => { obj[k] = i.value; invalidate(); });
+    box.append(l, i);
+  }
+}
+function render() {
+  $("f-app").value = state.app_name; $("f-company").value = state.company_name; $("f-colour").value = state.colour;
+  $("sw1").style.background = state.accent || "transparent"; $("sw2").style.background = state.accent_dark || "transparent";
+  labelInputs($("roles"), C.ROLE_KEYS, ROLE_HINT, state.roles);
+  labelInputs($("statuses"), C.STATUS_KEYS, STATUS_HINT, state.statuses);
+  const box = $("fields"); box.innerHTML = "";
+  state.task_fields.forEach((f, i) => {
+    const row = document.createElement("div"); row.className = "field";
+    const lab = Object.assign(document.createElement("input"), { value: f.label, placeholder: "Label", maxLength: 40 }); lab.setAttribute("aria-label", `Field ${i + 1} label`);
+    const typ = document.createElement("select"); typ.setAttribute("aria-label", `Field ${i + 1} type`);
+    for (const t of ["text", "number", "date", "select"]) typ.add(new Option(t === "select" ? "choice list" : t, t, false, f.type === t));
+    const opt = Object.assign(document.createElement("input"), { value: (f.options || []).join(", "), placeholder: "Choices, comma separated", disabled: f.type !== "select" }); opt.setAttribute("aria-label", `Field ${i + 1} choices`);
+    const del = Object.assign(document.createElement("button"), { type: "button", textContent: "✕", title: "Remove" }); del.setAttribute("aria-label", `Remove field ${i + 1}`);
+    lab.oninput = () => { f.label = lab.value; f.key = C.keyFor(lab.value, new Set(state.task_fields.filter((x) => x !== f).map((x) => x.key))); invalidate(); };
+    typ.onchange = () => { f.type = typ.value; opt.disabled = f.type !== "select"; invalidate(); };
+    opt.oninput = () => { f.options = opt.value.split(",").map((s) => s.trim()).filter(Boolean); invalidate(); };
+    del.onclick = () => { state.task_fields.splice(i, 1); render(); invalidate(); };
+    row.append(lab, typ, opt, del); box.appendChild(row);
+  });
+  $("add-field").disabled = state.task_fields.length >= 10;
+}
+$("f-app").oninput = (e) => { state.app_name = C.safeName(e.target.value); invalidate(); };
+$("f-company").oninput = (e) => { state.company_name = C.safeName(e.target.value, 80, ",&'"); invalidate(); };
+$("f-colour").onchange = (e) => {
+  state.colour = e.target.value.trim();
+  const c = state.colour ? C.parseColour(state.colour) : null;
+  state.accent = c ? c.accent : ""; state.accent_dark = c ? c.accent_dark : "";
+  if (state.colour && !c) setStatus("Colour not recognised: use a name like green or a code like #0b6e4f.");
+  render(); invalidate();
+};
+$("add-field").onclick = () => { state.task_fields.push({ key: C.keyFor("field", new Set(state.task_fields.map((f) => f.key))), label: "", type: "text" }); render(); invalidate(); };
+
+// ---- engine (Pyodide) -------------------------------------------------------------------------
+const setStatus = (t) => { $("status").textContent = t; };
+function invalidate() { $("build").disabled = true; $("plan").hidden = true; $("problems").hidden = true; lastCheckedJson = null; }
+async function loadEngine() {
+  const { loadPyodide } = await import("./pyodide/pyodide.mjs");
+  py = await loadPyodide({ indexURL: new URL("./pyodide/", location.href).href });
+  const [eng, runnerSrc, tpl] = await Promise.all([
+    fetch("bundle/engine.json").then((r) => r.json()), fetch("runner.py").then((r) => r.text()), fetch("bundle/taskflow.json").then((r) => r.json())]);
+  for (const [rel, text] of Object.entries(eng.files)) { py.FS.mkdirTree("/eng/" + rel.split("/").slice(0, -1).join("/")); py.FS.writeFile("/eng/" + rel, text); }
+  py.FS.writeFile("/eng/runner.py", runnerSrc);
+  const bin = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  for (const [rel, f] of Object.entries(tpl.files)) {
+    const p = "/template/taskflow/" + rel; py.FS.mkdirTree(p.split("/").slice(0, -1).join("/"));
+    py.FS.writeFile(p, f.t !== undefined ? new TextEncoder().encode(f.t) : bin(f.b));
+  }
+  py.runPython("import sys; sys.path.insert(0, '/eng')");
+  runner = py.pyimport("runner");
+  runner.load_template(JSON.stringify({ commit: tpl.commit, excluded: tpl.excluded, repository: tpl.repository,
+    executable: Object.keys(tpl.files).filter((k) => tpl.files[k].x) }));
+  setStatus(`Engine ready (customizer ${eng.commit.slice(0, 7)}, TaskFlow ${tpl.commit.slice(0, 7)}).`);
+}
+const engineReady = loadEngine().catch((e) => { setStatus("The engine could not load in this browser: " + e.message); throw e; });
+
+$("check").onclick = async () => {
+  setStatus("Checking…"); await engineReady;
+  const reqJson = JSON.stringify(C.toRequirements(state));
+  const res = JSON.parse(runner.check(reqJson));
+  const probs = $("problems"), plan = $("plan");
+  if (!res.ok) {
+    probs.innerHTML = ""; res.problems.forEach((p) => { const li = document.createElement("li"); li.textContent = p; probs.appendChild(li); });
+    probs.hidden = false; plan.hidden = true; $("build").disabled = true;
+    setStatus("Please fix these, then check again:"); say("I found something to fix; see the list under the buttons.");
+    return;
+  }
+  probs.hidden = true;
+  plan.innerHTML = `<b>Plan: ${res.files.length} files will change.</b><ul>${res.groups.map((g) => `<li>${g.replace(/[&<>]/g, "")}</li>`).join("")}</ul>Every edit was checked against the template. Nothing has been written yet.`;
+  plan.hidden = false; $("build").disabled = false; lastCheckedJson = reqJson;
+  setStatus("Plan OK. Press “2. Download my copy (ZIP)”.");
+  say(`Your plan is ready: ${res.files.length} files will change. Press “2. Download my copy (ZIP)”.`);
+};
+$("build").onclick = async () => {
+  if (!lastCheckedJson) return;
+  setStatus("Building your copy…"); await engineReady;
+  const bytes = runner.build(lastCheckedJson, usedAI).toJs();
+  const name = (JSON.parse(lastCheckedJson).app_name || "taskflow-custom").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-app";
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([bytes], { type: "application/zip" })), download: `${name}.zip` });
+  document.body.appendChild(a); a.click(); a.remove();
+  setStatus(`Downloaded ${name}.zip (${(bytes.length / 1e6).toFixed(1)} MB).`);
+  say(`Done! ${name}.zip is downloading. Inside: the full source code with your changes and CUSTOMIZATION_REPORT.md. To run it, install Docker Desktop and follow “Run it” in the README.`);
+};
+
+// ---- optional local AI (Ollama on this computer) ----------------------------------------------
+const OLLAMA = "http://localhost:11434";
+const SCHEMA = { type: "object", properties: {
+  app_name: { type: "string" }, company_name: { type: "string" }, colour: { type: "string" },
+  roles: { type: "array", items: { type: "string" } }, stages: { type: "array", items: { type: "string" } },
+  fields: { type: "array", items: { type: "object", properties: { label: { type: "string" }, type: { type: "string", enum: ["text", "number", "date", "select"] }, choices: { type: "array", items: { type: "string" } } }, required: ["label", "type"] } } } };
+const SYSTEM = `You extract settings for customizing a team task-manager app. Reply with JSON only, using these keys, and include ONLY what the user's message states:
+app_name (the product name), company_name (the organisation), colour (a colour name or #RRGGBB),
+roles (up to 4 role names, most to least power), stages (up to 4 task stage names, in order),
+fields (extra task details: label, type text|number|date|select, choices for select).
+Do not invent values. If the message states nothing, reply {}.`;
+async function aiUnderstand(message) {
+  const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 60000);
+  const context = asking ? `The assistant just asked about: ${asking}.\n` : "";
+  const r = await fetch(`${OLLAMA}/api/chat`, { method: "POST", signal: ctrl.signal, body: JSON.stringify({ model: ai, stream: false, format: SCHEMA,
+    options: { temperature: 0 }, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: context + message }] }) });
+  clearTimeout(timer);
+  if (!r.ok) throw new Error(`Ollama ${r.status}`);
+  const out = JSON.parse((await r.json()).message.content || "{}");
+  // A small local model can guess. Keep only values the user's own message contains, then clean
+  // them with the same rules as the built-in parser. The customizer validates everything again.
+  const said = (v) => C.mentions(message, v);
+  const u = {};
+  if (out.app_name && said(out.app_name)) Object.assign(u, C.interpret("app_name", out.app_name) || {});
+  if (out.company_name && said(out.company_name)) Object.assign(u, C.interpret("company_name", out.company_name) || {});
+  if (out.colour && said(out.colour)) Object.assign(u, C.interpret("colour", out.colour) || {});
+  const roles = (out.roles || []).filter(said), stages = (out.stages || []).filter(said);
+  if (roles.length && roles.length === (out.roles || []).length) Object.assign(u, C.interpret("roles", roles.join(", ")) || {});
+  if (stages.length && stages.length === (out.stages || []).length) Object.assign(u, C.interpret("statuses", stages.join(", ")) || {});
+  const fields = (out.fields || []).filter((f) => f.label && C.mentionsWords(message, f.label)).map((f) => {
+    const choices = (f.choices || []).filter(said);
+    if (f.type === "select" && choices.length) return `${f.label} (${choices.join(" / ")})`;
+    if (f.type === "number" && C.IDENT.test(f.label)) return `${f.label} (text)`;
+    return f.type === "select" ? f.label : `${f.label} (${f.type})`;
+  });
+  if (fields.length) Object.assign(u, C.interpret("task_fields", fields.join(", ")) || {});
+  // Anything the model missed but the built-in rules understood is kept as well.
+  const rules = C.understand(message, asking).update || {};
+  for (const [k, v] of Object.entries(rules)) if (!(k in u)) u[k] = v;
+  return u;
+}
+$("ai-connect").onclick = async () => {
+  $("ai-state").textContent = "Connecting…"; $("ai-help").hidden = true;
+  try {
+    const tags = await (await fetch(`${OLLAMA}/api/tags`)).json();
+    const models = (tags.models || []).map((m) => m.name);
+    if (!models.length) { $("ai-state").textContent = "Ollama is running but has no models. Run: ollama pull qwen2.5:1.5b"; return; }
+    const sel = $("ai-model"); sel.innerHTML = ""; models.forEach((m) => sel.add(new Option(m, m))); sel.hidden = false;
+    ai = models[0]; sel.onchange = () => { ai = sel.value; };
+    $("ai-state").textContent = "✓ Connected. The chat now uses your local AI (it stays on this computer).";
+    say(`Connected to your local AI (${ai}). I'll use it to understand your messages; everything stays on this computer.`);
+  } catch { ai = null; $("ai-state").textContent = ""; $("ai-help").hidden = false; }
+};
+
+render();
+say("Hi! I'll make your own copy of TaskFlow, a team task manager, changed to your needs. Tell me in plain words what you want, for example:", "bot",
+  "Name it CaseDesk for Northwind Legal, green colour, roles Partner, Manager, Associate, Client, stages Intake, Working, Partner review, Closed, and add fields client reference, billable hours, court date and matter type (Contract, Property, Other)");
+say("Or just answer my questions one by one. You can also type in the panel on the right.");
+nextQuestion();
+</script>
+</body>
+</html>
